@@ -1,7 +1,5 @@
 # FloMart
 
-**[Read the FloMart documentation](https://flomart.readthedocs.io/en/latest/)**
-
 [![FloMart version 2.3.0](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Documentation version 0.1.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
