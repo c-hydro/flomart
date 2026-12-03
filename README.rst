@@ -5,6 +5,9 @@ FloMart (FLOod MAp in Real Time) generates flood scenarios from discharge data
 and precomputed flood hazard maps. It is part of the CIMA Hydrology and
 Hydraulics Flood-PROOFS modelling system.
 
+The `Sphinx user guide <docs/index.rst>`_ covers installation, the Geo
+hazard-map workflow, and the flood scenario model.
+
 Applications
 ------------
 
