@@ -1,10 +1,10 @@
 # FloMart
 
-[![FloMart version 2.3.0](https://img.shields.io/badge/FloMart-2.3.0-blue)](CHANGELOG.rst)
+[![FloMart version 2.3.0](https://img.shields.io/badge/FloMart-2.3.0-blue)](CHANGELOG.md)
 [![Documentation version 0.1.0](https://img.shields.io/badge/docs%20version-0.1.0-blue)](docs/release-notes.rst)
 [![Read the Docs build status](https://app.readthedocs.org/projects/flomart/badge/?version=latest)](https://flomart.readthedocs.io/en/latest/)
 [![Cite FloMart](https://img.shields.io/badge/citation-CFF-informational)](CITATION.cff)
-[![EUPL 1.2 license](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE.rst)
+[![EUPL 1.2 license](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE.md)
 
 FloMart (FLOod MAp in Real Time) generates flood scenarios from discharge data
 and precomputed flood hazard maps. It is part of the CIMA Hydrology and
@@ -53,5 +53,5 @@ configuration examples in its application directory.
 
 ## Project information
 
-See the [authors](AUTHORS.rst), [changelog](CHANGELOG.rst), and
-[license](LICENSE.rst).
+See the [authors](AUTHORS.md), [changelog](CHANGELOG.md),
+[license](LICENSE.md), and [code owners](CODEOWNERS.md).

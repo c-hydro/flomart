@@ -34,6 +34,6 @@
   Use temporary destinations for processing checks that would overwrite maps.
 - Build the docs with `python -m sphinx -W --keep-going -b html docs docs/_build/html`
   after installing `docs/requirements.txt`.
-- Track the FloMart application release in `CHANGELOG.rst` and the Sphinx
+- Track the FloMart application release in `CHANGELOG.md` and the Sphinx
   documentation release in `docs/conf.py` and `docs/release-notes.rst`. Keep
   their README badges aligned with those files.

@@ -1,6 +1,4 @@
-==========
-Developers
-==========
+# Developers
 
 * Fabio Delogu <fabio.delogu@cimafoundation.org>
 * Matteo Darienzo <matteo.darienzo@cimafoundation.org>

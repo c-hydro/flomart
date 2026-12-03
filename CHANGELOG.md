@@ -1,13 +1,10 @@
-Changelog
-=========
+# Changelog
 
-Version 2.3.0
--------------
+## Version 2.3.0
 
-Geo hazard-map workflow
-~~~~~~~~~~~~~~~~~~~~~~~
+### Geo hazard-map workflow
 
-- Added four standalone Geo applications under ``app_flomart_geo/``.
+- Added four standalone Geo applications under `app_flomart_geo/`.
   Each has a Python entry point, JSON configuration, Bash launcher, and
   usage guide.
 - Added a waterways downloader that computes the combined raster extent,
@@ -30,39 +27,34 @@ Geo hazard-map workflow
   step. It accepts original or merged nominal rasters and includes scripts
   to stage and compare results with the MATLAB implementation.
 
-Setup and examples
-~~~~~~~~~~~~~~~~~~
+### Setup and examples
 
-- Added the shared ``flomart-geo`` Conda setup and launchers that check the
+- Added the shared `flomart-geo` Conda setup and launchers that check the
   environment before running.
 - Added Metauro configurations, command examples, and shared screenshots
   showing the mask belt and how to correct a downstream bank that extends
   too far.
 
-Documentation and citation
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Documentation and citation
 
 - Added the first Sphinx user guide, version 0.1.0, with a Read the Docs
   build configuration.
 - Converted the root README to Markdown and added links for the
   application and documentation versions, Read the Docs, the citation,
   and the EUPL 1.2 license.
-- Added ``CITATION.cff`` for citing FloMart and ``AGENTS.md`` for repository
+- Added `CITATION.cff` for citing FloMart and `AGENTS.md` for repository
   settings and workflow conventions.
 
-Previous releases
-------------------
+## Previous releases
 
-Version 2.2.1 [2024-12-15]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.2.1 [2024-12-15]
 
 - APP: app_flomart_main.py
 
   - add method to dump the reference area mask
   - fix bugs in geographical ancillary and destination boundaries (due to update of preprocessing tool)
 
-Version 2.2.0 [2024-11-29]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.2.0 [2024-11-29]
 
 - APP: app_flomart_main.py
 
@@ -74,8 +66,7 @@ Version 2.2.0 [2024-11-29]
 
   - update and modify the matlab preprocessing main script (app_flomart_preprocessing.m) to manage the big domain case
 
-Version 2.1.1 [2024-05-30]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.1.1 [2024-05-30]
 
 - APP: app_flomart_main.py
 
@@ -87,8 +78,7 @@ Version 2.1.1 [2024-05-30]
 
 - PALETTE: palette_water_level.qml (QGIS application)
 
-Version 2.1.0 [2023-11-06]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.1.0 [2023-11-06]
 
 - APP: app_flomart_main.py
 
@@ -101,8 +91,7 @@ Version 2.1.0 [2023-11-06]
   - fix weights for tr greater than tr_max
   - fix numpy errors about int and float deprecated methods
 
-Version 2.0.5 [2022-12-15]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.5 [2022-12-15]
 
 - APP: app_flomart_main.py
 
@@ -113,8 +102,7 @@ Version 2.0.5 [2022-12-15]
   - add tr methods selection in the scenario definition
   - add checking for no data case in simulated and observed discharge methods
 
-Version 2.0.4 [2022-12-12]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.4 [2022-12-12]
 
 - APP: app_flomart_main.py
 
@@ -139,8 +127,7 @@ Version 2.0.4 [2022-12-12]
     app_flomart_manager_nwp_ecmwf0100_realtime_CHIENTI.sh,
     app_flomart_transfer_nwp_ecmwf0100_realtime_CHIENTI.json,
 
-Version 2.0.3 [2022-08-01]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.3 [2022-08-01]
 
 - APP: app_flomart_main.py
 
@@ -148,8 +135,7 @@ Version 2.0.3 [2022-08-01]
   - Bugs fixing for managing settings parameters.
   - Bugs fixing for reading dynamic files in json and mat format.
 
-Version 2.0.2 [2022-07-28]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.2 [2022-07-28]
 
 - APP: app_flomart_preprocessing.m
 
@@ -169,8 +155,7 @@ Version 2.0.2 [2022-07-28]
 
   - bug corrected in inputs of function self.compute_scenario_discharge() and self.compute_scenario_tr()
 
-Version 2.0.1 [2022-07-15]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.1 [2022-07-15]
 
 - APP: app_flomart_configuration_deterministic_example_simulated_FOGLIA.json
 
@@ -184,8 +169,7 @@ Version 2.0.1 [2022-07-15]
 
   - (DriverType class) modification in order to add variables_names=self.variables_obs or self.variables_sim
 
-Version 2.0.0 [2022-07-05]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 2.0.0 [2022-07-05]
 
 - APP: app_flomart_main.py
 
@@ -195,78 +179,67 @@ Version 2.0.0 [2022-07-05]
 
   - Preprocessing tools to prepare data
 
-Version 1.9.1 [2022-02-28]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.9.1 [2022-02-28]
 
 - APP: app_flood_scenario_main.py
 
   - Bugs fixing for the weighted scenarios part
 
-Version 1.9.0 [2022-02-23]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.9.0 [2022-02-23]
 
 - APP: app_flood_scenario_main.py
 
   - Bugs fixing and code updating based on pre-operational release
 
-Version 1.8.0 [2022-02-01]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.8.0 [2022-02-01]
 
 - APP: app_flood_scenario_main.py
 
   - Pre-operational release
 
-Version 1.7.0 [2021-10-05]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.7.0 [2021-10-05]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for correcting bugs and managing the empty datasets for obs/mod discharges
 
-Version 1.6.0 [2021-05-15]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.6.0 [2021-05-15]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for updating the tools and the modules
 
-Version 1.5.0 [2021-04-12]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.5.0 [2021-04-12]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for fixing unexpected bugs
 
-Version 1.4.0 [2021-03-19]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.4.0 [2021-03-19]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for fixing unexpected bugs
 
-Version 1.3.0 [2021-02-02]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.3.0 [2021-02-02]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for fixing unexpected bugs
 
-Version 1.2.0 [2020-12-14]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.2.0 [2020-12-14]
 
 - APP: app_flood_scenario_main.py
 
   - Test release for testing the tools and the modules
 
-Version 1.1.0 [2020-11-25]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.1.0 [2020-11-25]
 
 - APP: app_flood_scenario_main.py
 
   - Generic release for including methods, apps and tools of the previous experimental library (from MatLab scripts)
 
-Version 1.0.0 [2020-05-22]
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Version 1.0.0 [2020-05-22]
 
 - APP: app_flood_scenario_main.py
 
