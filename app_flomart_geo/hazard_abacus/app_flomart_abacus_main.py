@@ -12,6 +12,7 @@ import math
 import os
 from pathlib import Path
 import re
+from shutil import copyfile
 import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -19,6 +20,7 @@ from time import perf_counter
 import numpy as np
 import rasterio
 from rasterio.crs import CRS
+from rasterio.shutil import copy as copy_raster
 from rasterio.windows import Window
 from scipy.interpolate import PchipInterpolator
 
@@ -214,8 +216,6 @@ def depth_series(config, indices, maps, height):
     target_volume = PchipInterpolator(times, maps.sum(axis=1, dtype=np.float32))
     calibration_volumes = [sum_depth(row) for row in maps]
     for index, (start, end) in enumerate(zip(times, times[1:])):
-        if start in config.times:
-            yield start, maps[index]
         first_output = max(start + 1, config.times.start)
         stop_output = min(end, config.times.stop)
         selected = [time for time in range(first_output, stop_output) if time in config.times]
@@ -247,14 +247,29 @@ def depth_series(config, indices, maps, height):
             level = np.interp(target_volume(time), curve, np.asarray(levels)[order], left=np.nan, right=np.nan)
             depths[lake.wet] = lake.evaluate(level, calibration=False)
             yield time, depths
-    if times[-1] in config.times:
-        yield times[-1], maps[-1]
 # ----------------------------------------------------------------------------------------------------------------------
 
 
 # ----------------------------------------------------------------------------------------------------------------------
 # method to interpolate and write the output rasters
 def generate(config, sources, profile, directory):
+    nominal = dict(zip(config.nominal_times, sources))
+    for time in config.times:
+        if time not in nominal:
+            continue
+        source = nominal[time]
+        path = directory / config.filename(time)
+        if source.driver == "GTiff" and len(source.files) == 1:
+            copyfile(source.name, path)
+        else:
+            # Embed external masks so the nominal output stays self-contained.
+            with rasterio.Env(GDAL_TIFF_INTERNAL_MASK=True):
+                copy_raster(source, path, driver="GTiff")
+        LOG.info(" ::: Q%03d  %s (original nominal raster)", time, path.name)
+
+    if all(time in nominal for time in config.times):
+        return
+
     indices, maps = load_wet_cells(sources, profile, config)
     height = profile["height"]
     layout = []

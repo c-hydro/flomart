@@ -4,6 +4,9 @@
 
 - `app_flomart_main/` contains the operational flood scenario model.
 - `app_flomart_preprocessing/` contains the hydraulic preprocessing tools.
+- `app_flomart_assignment_areas/` builds the Python assignment areas with its dedicated
+  `flomart-aa` Conda environment. Create it from the repository root with
+  `./setup_conda_flomart_assignement_areas.sh`.
 - `app_flomart_geo/` contains waterways, hazard gaps, hazard tiles, and hazard
   abacus. Shared code belongs in `app_flomart_geo/utils/`. Shared workflow
   screenshots live in `app_flomart_geo/images/`.

@@ -1,25 +1,39 @@
 Getting started
 ===============
 
-Use the Geo workflow to create a depth mosaic, fill gaps between tiles,
-or interpolate intermediate return periods. To run a flood scenario with
-existing maps and static inputs, see :doc:`flood-scenarios`.
+Start with :doc:`geo-workflow` when you need to prepare water-depth maps,
+then use :doc:`assignment-areas` to build the static geography. For a
+domain that already has these inputs, go to :doc:`flood-scenarios`.
 
-Install the Geo environment
----------------------------
+Set up the repository
+---------------------
 
 Run these commands from a terminal on Linux.
 
 .. code-block:: bash
 
-   git clone --branch geo/0.1.0 https://github.com/c-hydro/flomart.git
+   git clone https://github.com/c-hydro/flomart.git
    cd flomart
-   ./setup_conda_flomart_geo.sh
 
-The setup uses ``environment_geo.yml`` and creates the environment at
-``../.conda/flomart-geo``, relative to the repository root. Set
-``FLOMART_GEO_PREFIX`` for setup and execution to use a different
-location. Each Geo launcher checks the environment before running.
+Create the environment for the stage you plan to run. The paths in the
+table are relative to the repository root.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 23 43 34
+
+   * - Workflow
+     - Setup script
+     - Default prefix
+   * - Geo
+     - ``./setup_conda_flomart_geo.sh``
+     - ``../.conda/flomart-geo``
+   * - Assignment Areas
+     - ``./setup_conda_flomart_assignement_areas.sh``
+     - ``.conda/flomart-aa``
+   * - Execution
+     - ``./setup_conda_flomart_model.sh``
+     - ``../.conda/flomart-model``
 
 Provide the source data
 -----------------------

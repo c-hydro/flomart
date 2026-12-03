@@ -4,9 +4,10 @@ set -euo pipefail
 project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 workspace="$(cd -- "$project_dir/.." && pwd -P)"
 case "${1:-}" in
-    geo) kind=geo; prefix="${FLOMART_GEO_PREFIX:-$workspace/.conda/flomart-geo}" ;;
-    model) kind=model; prefix="${FLOMART_MODEL_PREFIX:-$workspace/.conda/flomart-model}" ;;
-    *) printf 'Select the geo or model environment.\n' >&2; exit 2 ;;
+    geo) kind=geo; prefix="${FLOMART_GEO_PREFIX:-$workspace/.conda/flomart-geo}"; setup_name=geo ;;
+    model) kind=model; prefix="${FLOMART_MODEL_PREFIX:-$workspace/.conda/flomart-model}"; setup_name=model ;;
+    aa) kind=aa; prefix="${FLOMART_AA_PREFIX:-$project_dir/.conda/flomart-aa}"; setup_name=assignement_areas ;;
+    *) printf 'Select the geo, model, or aa environment.\n' >&2; exit 2 ;;
 esac
 shift
 spec="$project_dir/environment_${kind}.yml"
@@ -15,7 +16,7 @@ update=false
 while (( $# )); do
     case "$1" in
         --help|-h)
-            printf 'Usage: setup_conda_flomart_%s.sh [--prefix PATH] [--update]\n' "$kind"
+            printf 'Usage: setup_conda_flomart_%s.sh [--prefix PATH] [--update]\n' "$setup_name"
             printf 'Create the environment defined in %s.\n' "$spec"
             printf 'Default prefix: %s\nUse --update to refresh an existing environment.\n' "$prefix"
             exit 0

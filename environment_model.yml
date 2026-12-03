@@ -1,0 +1,21 @@
+name: flomart-model
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.9
+  - numpy
+  - scipy
+  - h5py
+  - pandas<3
+  - rasterio
+  - netcdf4
+  - cython
+  - xarray
+  - cartopy
+  - matplotlib-base
+  - gdal
+  - pyproj
+  - bottleneck
+  - dask
+  - pip

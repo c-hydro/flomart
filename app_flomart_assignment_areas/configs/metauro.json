@@ -1,0 +1,163 @@
+{
+  "domain": "Metauro",
+  "parameters": {
+    "epsg": {
+      "source": 4326,
+      "destination": 32633
+    },
+    "regrid_method": "projected",
+    "area_units": "cells"
+  },
+  "outlet": {
+    "area_by_overrides": {
+      "enabled": false,
+      "areas": {
+        "area:1": {
+          "rows": [
+            3,
+            15
+          ],
+          "columns": [
+            50,
+            82
+          ],
+          "section": "Metauro_FoceMetauro"
+        },
+        "area:2": {
+          "rows": [
+            16,
+            32
+          ],
+          "columns": [
+            70,
+            82
+          ],
+          "section": "Metauro_FoceMetauro"
+        }
+      }
+    },
+    "area_by_hand": {
+      "enabled": true,
+      "section": "Metauro_FoceMetauro",
+      "dem": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/terrain/",
+        "file_layer": "Copernicus_DSM_COG_10_N43_00_E013_00_DEM.tif"
+      },
+      "waterways": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/network_data",
+        "file_layer": "metauro.osm.waterways.json",
+        "ids": [
+          206921025
+        ]
+      },
+      "radius_m": 1500,
+      "resolution_m": 30,
+      "max_height_m": 3
+    }
+  },
+  "geo": {
+    "pointers": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/gridded",
+      "file_layer": "marche.pnt.txt"
+    },
+    "area": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.area.txt"
+    },
+    "choice": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/gridded",
+      "file_layer": "marche.choice.txt"
+    },
+    "latitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lat.txt"
+    },
+    "longitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lon.txt"
+    },
+    "cell_area": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.areacell.txt"
+    }
+  },
+  "source": {
+    "sections": {
+      "registry_points": {
+        "enabled": true,
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/registry/",
+        "file_layer": "fp_sections_marche_flomart.csv",
+        "max_snap_m": 500
+      },
+      "user_points": {
+        "database_by_info": {
+          "origin": "north",
+          "enabled": true,
+          "point:1": {
+            "row": 154,
+            "column": 237,
+            "name": "Flomart1_Metauro",
+            "description": "Metauro_Flomart1"
+          },
+          "point:2": {
+            "row": 139,
+            "column": 274,
+            "name": "Flomart2_Metauro",
+            "description": "Metauro_Flomart2"
+          }
+        },
+        "database_by_areas": {
+          "enabled": true,
+          "min_drainage_area_km2": 10,
+          "max_drainage_area_km2": 50,
+          "selected_ids": [
+            "r121c301"
+          ],
+          "name_template": "FlomartAuto_{id}_{domain}",
+          "description_template": "{domain}_FlomartAuto_{id}"
+        }
+      }
+    },
+    "hazard": {
+      "hazard_time_reference": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/merged/",
+        "file_layer": "Metauro_Q500_WDmax_values_from_downstream.tif"
+      },
+      "hazard_time_zero": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/merged/",
+        "file_layer": "Metauro_WD_max_T000.tif"
+      }
+    },
+    "q_index": {}
+  },
+  "destination": {
+    "assignment_areas": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/assignement_area/",
+      "file_layer": "{domain}_{tag}.{extension}",
+      "tags": {
+        "source_areas": "mappa_aree_allargata_{domain}.mat",
+        "hydraulic_areas": "AreeCompetenza_{domain}.mat",
+        "assignment_areas": "{domain}_assignment_areas.tiff",
+        "info": "info_{domain}.mat",
+        "plot_crop": "{domain}_check_crop.png",
+        "plot_delineation": "{domain}_check_delineation.png",
+        "plot_outlet": "{domain}_check_outlet_overrides.png",
+        "plot_hydraulic": "{domain}_check_hydraulic_grid.png",
+        "sections_csv": "sections_{domain}.csv",
+        "sections_geojson": "sections_{domain}.geojson",
+        "coverage": "coverage_{domain}.json",
+        "automatic_candidates": "section_candidates_{domain}.csv",
+        "plot_sections": "{domain}_check_sections.png",
+        "hand_terrain": "HAND_{domain}_outlet.tif",
+        "hand_added": "HAND_{domain}_added.tif",
+        "hand_summary": "HAND_{domain}_outlet.json",
+        "plot_hand": "{domain}_check_outlet_hand.png"
+      }
+    },
+    "registry_points": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/registry/",
+      "file_layer": "fp_sections_marche_flomart_UPD.csv",
+      "enabled": true
+    }
+  }
+}

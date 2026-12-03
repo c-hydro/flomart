@@ -24,8 +24,29 @@
   copying, and constant-depth filling. The constant defaults to zero
   metres. Per-gap method lists generate alternative output variants.
 - Added Python abacus interpolation with a configurable start, end, and
-  step. It accepts original or merged nominal rasters and includes scripts
-  to stage and compare results with the MATLAB implementation.
+  step. It preserves requested nominal rasters and uses the legacy
+  MATLAB virtual-lake method for the intermediate periods. The comparison
+  checks nominal rasters against their sources and intermediate maps
+  against the MATLAB output.
+
+### Assignment Areas 0.1.0
+
+- Added the Assignment Areas application and dedicated `flomart-aa` Conda
+  environment. The application maps Continuum upstream areas onto the
+  hydraulic grid and writes the FloMart geography, assignment-area
+  GeoTIFFs, Q0 raster, and optional checkpoint figures.
+- Added Flood-PROOFS section selection inside the reference raster's
+  bounding box, manual section points, and automatic channel candidates
+  filtered by drainage area and selected by stable grid IDs.
+- Added the Metauro example using the merged Q500 map, six registry
+  sections, two manual sections, and one selected drainage-area candidate.
+  The existing settings for other catchments are preserved in the common
+  JSON structure.
+- Added configurable outlet overrides and an optional HAND extension.
+  Overrides take precedence if both methods are enabled. Reports and
+  figures show outlet additions and wet-pixel coverage.
+- Added configurable output tags, selected-section CSV and GeoJSON, a
+  candidate inventory, and an optional updated Flood-PROOFS registry CSV.
 
 ### Setup and examples
 
@@ -39,6 +60,8 @@
 
 - Added the first Sphinx user guide, version 0.1.0, with a Read the Docs
   build configuration.
+- Updated the Sphinx guide to 0.2.0 with Geo, Assignment Areas, and
+  Execution pages and their separate Conda setups.
 - Converted the root README to Markdown and added links for the
   application and documentation versions, Read the Docs, the citation,
   and the EUPL 1.2 license.

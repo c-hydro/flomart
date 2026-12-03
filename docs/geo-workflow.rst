@@ -86,10 +86,10 @@ Interpolate the hazard abacus
 
 Supply aligned nominal depth maps and list their increasing return
 periods in ``source.times``. Set ``parameters.times.start``, ``end``,
-and ``step`` for the export range. For example, the Metauro Monte
-configuration interpolates Q5 through Q20 with a step of one. To use
-merged maps, point the abacus configuration at the merged products and
-match the filename pattern and merge method.
+and ``step`` for the export range. The Metauro configuration uses the
+merged nominal maps and exports Q5 through Q20. At the requested nominal
+periods, it preserves the source depths and masks. At intermediate
+periods, it uses the legacy MATLAB virtual-lake method.
 
 .. code-block:: bash
 
@@ -97,9 +97,11 @@ match the filename pattern and merge method.
    app_flomart_geo/hazard_abacus/app_flomart_abacus_exec.sh --stage-matlab
    app_flomart_geo/hazard_abacus/app_flomart_abacus_exec.sh compare --run-matlab
 
-The last two commands stage the comparison and run the MATLAB reference.
-Running the reference locally requires MATLAB with the Mapping Toolbox.
+The last two commands stage and run the MATLAB comparison for the
+intermediate periods. Running MATLAB locally requires the Mapping Toolbox.
+Use :doc:`assignment-areas` to prepare the static geography and the Q0
+raster for execution.
 
-`Geo configuration examples <https://github.com/c-hydro/flomart/tree/geo/0.1.0/app_flomart_geo>`_
+`Geo configuration examples <https://github.com/c-hydro/flomart/tree/main/app_flomart_geo>`_
 
 `OpenStreetMap attribution <https://www.openstreetmap.org/copyright>`_
