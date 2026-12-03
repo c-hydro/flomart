@@ -1,12 +1,14 @@
 FloMart
 =======
 
+|version| |docs| |citation| |license|
+
 FloMart (FLOod MAp in Real Time) generates flood scenarios from discharge data
 and precomputed flood hazard maps. It is part of the CIMA Hydrology and
 Hydraulics Flood-PROOFS modelling system.
 
-The `FloMart documentation on Read the Docs <https://flomart.readthedocs.io/en/latest/>`_ covers installation, the Geo
-hazard-map workflow, and the flood scenario model.
+The `FloMart documentation on Read the Docs`_ covers installation, the
+Geo hazard-map workflow, and the flood scenario model.
 
 Applications
 ------------
@@ -53,3 +55,18 @@ Project information
 
 See the `authors <AUTHORS.rst>`_, `changelog <CHANGELOG.rst>`_, and
 `license <LICENSE.rst>`_.
+
+.. _FloMart documentation on Read the Docs: https://flomart.readthedocs.io/en/latest/
+
+.. |version| image:: https://img.shields.io/badge/docs%20version-0.1.0-blue
+   :target: docs/release-notes.rst
+   :alt: Documentation version 0.1.0
+.. |docs| image:: https://app.readthedocs.org/projects/flomart/badge/?version=latest
+   :target: https://flomart.readthedocs.io/en/latest/
+   :alt: Read the Docs build status
+.. |citation| image:: https://img.shields.io/badge/citation-CFF-informational
+   :target: CITATION.cff
+   :alt: Cite FloMart
+.. |license| image:: https://img.shields.io/badge/license-EUPL--1.2-blue
+   :target: LICENSE.rst
+   :alt: EUPL 1.2 license

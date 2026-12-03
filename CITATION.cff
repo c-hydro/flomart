@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use FloMart in your work, please cite this software."
+title: "FloMart"
+type: software
+authors:
+  - family-names: Delogu
+    given-names: Fabio
+  - family-names: Darienzo
+    given-names: Matteo
+  - family-names: Pignone
+    given-names: Flavio
+  - family-names: Fagugli
+    given-names: Giacomo
+  - family-names: Masi
+    given-names: Rocco
+  - family-names: Silvestro
+    given-names: Francesco
+  - family-names: Campo
+    given-names: Lorenzo
+repository-code: "https://github.com/c-hydro/flomart"
+license: EUPL-1.2
