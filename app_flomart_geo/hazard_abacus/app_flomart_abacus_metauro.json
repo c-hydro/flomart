@@ -1,0 +1,32 @@
+{
+  "domain": "Metauro",
+  "source": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_{domain}/raw",
+    "file_layers": "{domain}_Monte_Q{T}_WDmax.tif",
+    "times": [
+      2,
+      5,
+      10,
+      20
+    ]
+  },
+  "destination": {
+    "file_directory": "output/monte",
+    "file_layers": "{domain}_Monte_WD_max_T{T:03d}.tif"
+  },
+  "parameters": {
+    "times": {
+      "start": 5,
+      "end": 20,
+      "step": 1
+    },
+    "epsg": 32633,
+    "invalid_above_m": 1000,
+    "depth_cap_m": 8,
+    "random_seed": 1
+  },
+  "comparison": {
+    "absolute_tolerance_m": 0.0001,
+    "relative_tolerance": 1e-05
+  }
+}

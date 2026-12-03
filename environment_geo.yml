@@ -1,0 +1,12 @@
+name: flomart-geo
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - rasterio
+  - h5py
+  - matplotlib-base
+  - netcdf4

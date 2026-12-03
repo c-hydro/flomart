@@ -1,0 +1,28 @@
+{
+  "domain": "Metauro",
+  "geo": {
+    "endpoints": [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter"
+    ]
+  },
+  "source": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/raw",
+    "file_layers": {
+      "1": "Metauro_Valle_Q{T}_WDmax.tif",
+      "2": "Metauro_Centro_Q{T}_WDmax.tif",
+      "3": "Metauro_Monte_Q{T}_WDmax.tif"
+    },
+    "order": [1, 2, 3],
+    "times": [500]
+  },
+  "destination": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/network_data/",
+    "file_layers": "metauro.osm.waterways.json"
+  },
+  "parameters": {
+    "resolution_m": 1,
+    "buffer_m": 0,
+    "timeout_s": 35
+  }
+}

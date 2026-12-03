@@ -1,0 +1,54 @@
+{
+  "__comment__": "Use method for one choice or methods for alternatives per gap. Supported methods: linear, values_from_upstream, values_from_downstream, filling_by_value. For filling_by_value, set a depth in metres on the gap or use parameters.filling_by_value (default 0 m).",
+  "domain": "Metauro",
+  "source": {
+  	"__comment_times__" : [2, 5, 10, 20, 50, 100, 150, 200, 500],
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/raw",
+    "file_layers": {
+      "1": "Metauro_Valle_Q{T}_WDmax.tif",
+      "2": "Metauro_Centro_Q{T}_WDmax.tif",
+      "3": "Metauro_Monte_Q{T}_WDmax.tif"
+    },
+    "order": [1, 2, 3],
+    "times": [2]
+  },
+  "auxiliary": {
+    "fill_zones": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/gaps_data/",
+      "file_layers": "Metauro_Q{T}_fill_zones.tif"
+    },
+    "river_network_manifest": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/gaps_data/",
+      "file_layers": "Metauro_Q{T}_OSM_river_network.json"
+    }
+  },
+  "destination": {
+    "water_depth": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/merged/",
+      "file_layers": "Metauro_Q{T}_WDmax_{method}.tif"
+    },
+    "filled_patch": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/patch/",
+      "file_layers": "Metauro_Q{T}_filled_patch_{method}.tif"
+    },
+    "filled_area": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/patch/",
+      "file_layers": "Metauro_Q{T}_filled_area.tif"
+    }
+  },
+  "parameters": {
+    "resolution_m": 1,
+    "fill_method": "values_from_downstream",
+    "filling_by_value": 0
+  },
+  "gaps": {
+    "1_2": {
+      "method": "values_from_downstream",
+      "filling_by_value": 0
+    },
+    "2_3": {
+      "method": "values_from_downstream",
+      "filling_by_value": 0
+    }
+  }
+}
