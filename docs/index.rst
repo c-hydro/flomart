@@ -1,6 +1,10 @@
 FloMart user manual
 ===================
 
+.. image:: logo/logo.png
+   :alt: FloMart, a discharge hydrograph flowing into a flood map
+   :width: 460px
+
 FloMart (FLOod MAp in Real Time) combines discharge observations or
 hydrological forecasts with precomputed water-depth maps to produce
 flood scenarios. It is part of the CIMA Hydrology and Hydraulics

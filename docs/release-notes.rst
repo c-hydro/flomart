@@ -11,6 +11,8 @@ Release notes
 * Documented Q0 baseline correction, abacus progress messages, and the
   INFO handoff from the section registry and Assignment Areas to MAIN.
 * Updated the repository README and application guides for FloMart 2.3.1.
+* Added the FloMart logo, which depicts a discharge hydrograph flowing
+  into a map with inundation zones, to the manual home page.
 
 0.2.0
 -----

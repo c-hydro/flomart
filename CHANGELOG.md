@@ -17,6 +17,9 @@
 - Expanded documentation 0.3.0 into an illustrated manual for Geo,
   Assignment Areas, INFO, and MAIN, with Chienti, Misa, Foglia, and
   Metauro walkthroughs.
+- Added the FloMart logo to the repository README and the Read the Docs
+  manual home page in the 2.3.1 documentation follow-up. The logo shows
+  a discharge hydrograph flowing into a map with blue inundation zones.
 
 ## Version 2.3.0
 
