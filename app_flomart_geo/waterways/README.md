@@ -1,5 +1,7 @@
 # Flomart OSM waterways
 
+See the [illustrated manual](../../docs/geo-waterways.rst) for the full procedure and worked examples.
+
 The app combines the grid extents of the selected depth tiles, converts the resulting bounding box to WGS84, and downloads OpenStreetMap rivers and streams with their geometries. The prepare stage reads the exported waterways JSON. [Overpass bounding-box documentation](https://dev.overpass-api.de/overpass-doc/en/full_data/bbox.html)
 
 ## 1. Set up the geo environment

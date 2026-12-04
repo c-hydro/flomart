@@ -4,8 +4,10 @@ build:
   tools:
     python: "3.11"
 sphinx:
+  builder: html
   configuration: docs/conf.py
   fail_on_warning: true
 python:
   install:
+    # Application Conda environments are installed by users running FloMart.
     - requirements: docs/requirements.txt

@@ -1,5 +1,7 @@
 # FloMart gap preparation
 
+See the [illustrated manual](../../docs/geo-gaps.rst) for the full procedure and worked examples.
+
 The gaps app uses the OpenStreetMap waterways extract and the original water-depth GeoTIFFs to build a labeled mask between adjacent tiles. It also writes the clipped river network, reference points, and a manifest for merge.
 
 ## 1. Set up the geo environment
@@ -97,7 +99,7 @@ Edit [app_flomart_gaps_metauro.json](app_flomart_gaps_metauro.json), or save the
 ```
 
 - `waterways` points to the JSON produced by the [waterways app](../waterways/README.md).
-- `source.order` lists the layer IDs from downstream to upstream. The example uses Valle, Centro, and Monte. `{T}` expands to the selected return period. Each selected period needs all its configured tiles on the same projected CRS.
+- `source.order` lists the layer IDs from downstream to upstream. The example uses Valle, Centro, and Monte. `{T}` expands to the selected return period. Include `0` in `source.times` to process the Q0 baseline. Gaps reads the configured Q0 tiles as supplied. Each selected period needs all its configured tiles on the same projected CRS.
 - Keys under `gaps` identify adjacent layers in that order. Set `fill` to enable a gap and use `waterways_by_osm` as its reference. Bank widths and `max_gap_m` are in metres. Left and right face downstream. If a WGS84 reference point is omitted, the app finds the river crossing at that tile.
 - Each entry under `destination` has its own output directory and filename template.
 
@@ -107,7 +109,7 @@ Edit [app_flomart_gaps_metauro.json](app_flomart_gaps_metauro.json), or save the
 
 Enable `fill_inside_mask` to close enclosed blanks. A whole connected blank must fit within both limits. In this example, the maximum is **2 rows by 3 columns**. Blanks connected to the outside, including diagonal openings, stay open.
 
-![Metauro gap mask with the boundary belt and interior blanks](../images/metauro-gap-belt-and-holes.png)
+![Metauro gap mask with the boundary belt and interior blanks](../../docs/images/metauro-gap-belt-and-holes.png)
 
 ## 3. Run gap preparation
 
@@ -142,7 +144,7 @@ app_flomart_geo/hazard_tiles/app_flomart_tiles_exec.sh --time 500
 
 Overlay the original depth tiles, `Metauro_Q2_fill_references.geojson`, and `Metauro_Q2_filled_area.tif` in your GIS. Compare the downstream river reference with the edge of valid depths on the downstream tile. If the reference is near the edge but a bank extends too far along the river, reduce the search limit for that bank. If the reference itself is too far into valid coverage, move `downstream_point` to where the river enters that coverage.
 
-![Metauro example showing a downstream anchor inside the depth tile](../images/metauro-downstream-anchor.png)
+![Metauro example showing a downstream anchor inside the depth tile](../../docs/images/metauro-downstream-anchor.png)
 
 For **Metauro Q2, gap `1_2` (Valle–Centro)**, the river reference was about **1.5 m** inside valid Valle coverage. The `100` m search limit selected a right-bank pixel **85 m** farther downstream. In the [Metauro gaps JSON](app_flomart_gaps_metauro.json), set `gaps["1_2"].downstream_right_bank_m` to `70`. Keep the left bank at `100` and retain the upstream widths and both reference points. In the Q2 bank-selection check, `70` moved the right-bank pixel to **12 m** downstream of the reference. The bank limit bounds the search both across and along the river.
 

@@ -1,57 +1,61 @@
 # FloMart
 
-[![FloMart version 2.3.0](.github/badges/flomart-version.svg)](CHANGELOG.md)
-[![Documentation version 0.1.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
+[![FloMart version 2.3.1](.github/badges/flomart-version.svg)](CHANGELOG.md)
+[![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
+[![Documentation version 0.3.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
 [![Cite FloMart](.github/badges/citation.svg)](CITATION.cff)
 [![EUPL 1.2 license](.github/badges/license.svg)](LICENSE.md)
 
-FloMart (FLOod MAp in Real Time) generates flood scenarios from discharge data
-and precomputed flood hazard maps. It is part of the CIMA Hydrology and
-Hydraulics Flood-PROOFS modelling system.
+FloMart generates flood scenarios by combining forecast or observed
+discharge with precomputed water-depth maps. It is part of the CIMA
+Hydrology and Hydraulics Flood-PROOFS modelling system.
 
-The [documentation source](docs/index.rst) covers installation, the Geo
-hazard-map workflow, and the flood scenario model.
+## Run the workflow
 
-## Applications
+Run the commands from the repository root. Several examples refer to
+a sibling data directory named ``flomart-ws``. Adjust archive and raster
+paths for your installation.
 
-* [Flood scenario model](app_flomart_main/) uses observed, modelled, or mixed
-  discharge inputs to produce flood scenarios from configured hazard data.
-* [Hydraulic preprocessing](app_flomart_preprocessing/) contains the MATLAB
-  tools for preparing the inputs used by the flood scenario model.
-* [Geo workflow](app_flomart_geo/README.md) prepares water-depth maps and
-  interpolates the flood hazard abacus.
+| Procedure | What it produces | Guide |
+| --- | --- | --- |
+| Geo | OpenStreetMap waterways, gap geometry, merged depth tiles, and the abacus | [Geo launchers](app_flomart_geo/README.md), [manual](docs/geo-workflow.rst) |
+| Assignment Areas | Hydraulic assignment grid, ``info_<domain>.mat``, and selected-section metadata | [Assignment Areas](app_flomart_assignment_areas/README.md), [manual](docs/assignment-areas.rst) |
+| INFO | Hydraulic section JSON for MAIN, or section masks and channel diagnostics | [INFO](app_flomart_info/README.md), [manual](docs/section-info.rst) |
+| MAIN | Flood scenario GeoTIFF, section summary, and time series | [MAIN](app_flomart_main/README.md), [manual](docs/flood-scenarios.rst) |
 
-## Geo workflow
-
-1. [Waterways](app_flomart_geo/waterways/README.md) downloads OpenStreetMap
-   waterways for the extent of the original depth tiles.
-2. [Hazard gaps](app_flomart_geo/hazard_gaps/README.md) prepares gap masks
-   and river references between neighbouring tiles.
-3. [Hazard tiles](app_flomart_geo/hazard_tiles/README.md) mosaics the
-   original GeoTIFFs and optionally fills gaps. For a plain mosaic, run tiles
-   directly with the source-only configuration.
-4. [Hazard abacus](app_flomart_geo/hazard_abacus/README.md) interpolates
-   depth maps for return periods between the supplied nominal maps. It also
-   includes a workflow for comparing Python and MATLAB outputs.
-
-From the repository root, create the shared Conda environment.
+Set up the environment for the stage you plan to run.
 
 ```bash
 ./setup_conda_flomart_geo.sh
+./setup_conda_flomart_assignement_areas.sh
+./setup_conda_flomart_model.sh
 ```
 
-The setup script uses [environment_geo.yml](environment_geo.yml) and places
-the environment in `../.conda/flomart-geo` by default. To use a custom
-location, set `FLOMART_GEO_PREFIX` for setup and for the launchers.
-The Geo workflow README explains how to set up the Metauro example, select
-the return periods in JSON, and run each stage.
+See [Getting started](docs/getting-started.rst) for install locations
+and the handoff between procedures.
 
-The flood scenario model has its own
-[environment setup script](setup_flomart_system_conda_python.sh) and input
-configuration examples in its application directory.
+## Worked examples
+
+- [Chienti](docs/examples/chienti.rst) shows the archived three-subdomain abacus, control sections, and November 2013 scenarios.
+- [Misa](docs/examples/misa.rst) follows manual section selection, outlet rectangles, and an archived ECMWF0100 run.
+- [Foglia](docs/examples/foglia.rst) follows the reference hazard layers, section diagnostics, and the November 2013 hydrographs and scenario.
+- [Metauro](docs/examples/metauro.rst) covers gaps, Q0, registry and automatic points, HAND, INFO, and the requirements for a complete MAIN run.
+
+## Build the manual
+
+Read the [manual on Read the Docs](https://flomart.readthedocs.io/en/latest/)
+or build it locally with the pinned Sphinx version.
+
+```bash
+python -m pip install -r docs/requirements.txt
+python -m sphinx -W --keep-going -b html docs docs/_build/html
+```
+
+The guide includes the workflow and relevant figures from the original
+manual. Its images are stored in [docs/images](docs/images/).
 
 ## Project information
 
-See the [authors](AUTHORS.md), [changelog](CHANGELOG.md),
-[license](LICENSE.md), and [code owners](CODEOWNERS.md).
+[Authors](AUTHORS.md) · [Citation](CITATION.cff) · [Changelog](CHANGELOG.md) ·
+[License](LICENSE.md) · [Code owners](CODEOWNERS.md)

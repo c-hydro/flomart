@@ -1,12 +1,36 @@
 Release notes
 =============
 
+0.3.0
+-----
+
+* Organised the manual into Geo, Assignment Areas, INFO, and MAIN
+  procedures. Geo has separate waterways, gaps, tiles, and abacus pages.
+* Added illustrated Chienti, Misa, Foglia, and Metauro walkthroughs from
+  archived scenarios, current workflow checkpoints, and the 2022 manual.
+* Documented Q0 baseline correction, abacus progress messages, and the
+  INFO handoff from the section registry and Assignment Areas to MAIN.
+* Updated the repository README and application guides for FloMart 2.3.1.
+
+0.2.0
+-----
+
+* Organised the guide around Geo, Assignment Areas, and Execution.
+* Documented Assignment Areas 0.1.0, including Flood-PROOFS section
+  selection, manual points, drainage-area candidates, configurable
+  outlet extensions, and the optional updated registry CSV.
+* Documented preservation of the supplied nominal depth maps and the
+  legacy virtual-lake interpolation for intermediate periods.
+* Added Conda setup instructions for all three stages and documented
+  how to connect their outputs to the flood scenario model.
+* Added the INFO handoff from Assignment Areas and documented the
+  Metauro ECMWF0100 and ICON2I execution examples and their inputs.
+
 0.1.0
 -----
 
-First Sphinx documentation release. It covers the four Geo applications,
-the Metauro examples, and how the Geo workflow relates to hydraulic
-preprocessing and the flood scenario model.
+First Sphinx guide for the Geo applications, Metauro examples, and flood
+scenario modelling.
 
 Build the documentation
 -----------------------
@@ -19,5 +43,6 @@ Python 3.11 environment and build the HTML site.
    python -m pip install -r docs/requirements.txt
    python -m sphinx -W --keep-going -b html docs docs/_build/html
 
-Read the Docs uses ``.readthedocs.yaml`` from the repository root.
-The ``docs`` branch contains this documentation release.
+Read the Docs builds the HTML guide using ``.readthedocs.yaml`` and
+``docs/requirements.txt``. The Geo, Assignment Areas, and Execution
+Conda specifications are used when running the applications.

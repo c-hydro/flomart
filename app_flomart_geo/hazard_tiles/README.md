@@ -1,5 +1,7 @@
 # FloMart tiles merge
 
+See the [illustrated manual](../../docs/geo-tiles.rst) for the full procedure and worked examples.
+
 The tiles app mosaics the original water-depth GeoTIFFs in downstream-to-upstream order and fills missing depths inside the gap mask. It writes the merged depth raster, a gap-only patch, and a binary filled-area mask. Existing depth values, including those covered by the prepared belt, are preserved.
 
 ## 1. Set up the environment and gap inputs

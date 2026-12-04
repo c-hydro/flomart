@@ -1,5 +1,7 @@
 # FloMart geo workflow
 
+See the [illustrated manual](../docs/geo-workflow.rst) for the full procedure and worked examples.
+
 Use **waterways → gaps → tiles** to build a basin-wide water-depth raster from the original GeoTIFFs.
 
 | Folder | Application | Output |
@@ -46,7 +48,7 @@ app_flomart_geo/hazard_gaps/app_flomart_gaps_exec.sh --time 500
 
 The Metauro example writes to `flomart-ws/data_static/opchain_marche/gaps_data/`. For the next step, use the matching `Metauro_Q500_fill_zones.tif` and `Metauro_Q500_OSM_river_network.json` from the same run.
 
-If the fill extends too far into a downstream tile, follow the [Metauro Q2 bank correction](hazard_gaps/README.md#correct-a-fill-that-extends-too-far-downstream). The shared [images folder](images/) contains the downstream anchor and mask examples.
+If the fill extends too far into a downstream tile, follow the [Metauro Q2 bank correction](hazard_gaps/README.md#correct-a-fill-that-extends-too-far-downstream). The shared [images folder](../docs/images/) contains the downstream anchor and mask examples.
 
 ## 4. Merge the tiles
 
@@ -86,7 +88,7 @@ Set the following fields in the copied JSON and retain the other settings, inclu
   "source": {
     "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_{domain}/merged",
     "file_layers": "{domain}_Q{T}_WDmax_values_from_downstream.tif",
-    "times": [5, 10]
+    "times": [0, 5, 10]
   },
   "destination": {
     "file_directory": "output/merged/{domain}",
@@ -103,4 +105,4 @@ app_flomart_geo/hazard_abacus/app_flomart_abacus_exec.sh \
   --config app_flomart_geo/hazard_abacus/app_flomart_abacus_metauro_merged.json
 ```
 
-The [abacus README](hazard_abacus/README.md) also explains the MATLAB comparison.
+The [abacus README](hazard_abacus/README.md) also explains the Q0 baseline and the MATLAB comparison.
