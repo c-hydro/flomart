@@ -5,7 +5,7 @@
     "file_layers": "metauro.osm.waterways.json"
   },
   "source": {
-  	"__comment_times__" : [2, 5, 10, 20, 50, 100, 150, 200, 500],
+    "__comment_times__": [0, 2, 5, 10, 20, 50, 100, 150, 200, 500],
     "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Metauro/raw",
     "file_layers": {
       "1": "Metauro_Valle_Q{T}_WDmax.tif",
@@ -13,7 +13,7 @@
       "3": "Metauro_Monte_Q{T}_WDmax.tif"
     },
     "order": [1, 2, 3],
-    "times": [2]
+    "times": [0]
   },
   "destination": {
     "fill_zones" : {
@@ -45,10 +45,10 @@
     "1_2": {
       "fill": true,
       "reference": "waterways_by_osm",
-      "downstream_right_bank_m": 70,
-      "downstream_left_bank_m": 100,
-      "upstream_right_bank_m": 40,
-      "upstream_left_bank_m": 50,
+      "downstream_right_bank_m": 50,
+      "downstream_left_bank_m": 70,
+      "upstream_right_bank_m": 15,
+      "upstream_left_bank_m": 35,
       "upstream_point": {"lon": 12.894125, "lat": 43.734366},
       "downstream_point": {"lon": 12.897329, "lat": 43.732568},
       "max_gap_m": 800

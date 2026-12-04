@@ -49,9 +49,9 @@ def configured_orders(config):
     if isinstance(times, dict):
         return {time: settings["order"] for time, settings in times.items()}
     if (not isinstance(times, list) or not times
-            or any(type(time) is not int or time <= 0 for time in times)
+            or any(type(time) is not int or time < 0 for time in times)
             or len(set(times)) != len(times)):
-        raise ValueError("times must be a list of distinct positive integers")
+        raise ValueError("times must be a list of distinct nonnegative integers")
     return dict.fromkeys(map(str, times), config["order"])
 
 

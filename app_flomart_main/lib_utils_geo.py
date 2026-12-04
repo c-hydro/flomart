@@ -108,6 +108,7 @@ def read_file_geo(file_name, excluded_fields=None):
                     file_unique = list(file_unique.astype(int))
                     file_shape = file_values.shape
                     file_collections['idx_reference_unique'] = file_unique
+                    file_collections['idx_reference_n'] = file_unique
                     file_collections['area_reference_shape'] = file_shape
 
             elif (file_key in excluded_fields) and (file_key not in list(geo_lookup_table.keys())):

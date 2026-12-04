@@ -809,6 +809,19 @@ class DriverGeo:
                     map_data['idx_reference_file'] = var_idx_file
                     map_data['idx_reference_n'] = var_idx_n
                 else:
+
+                    var_idx_file, var_idx_n = {}, {}
+                    for section_id, section_fields in section_data.items():
+                        section_description = section_fields['section_description']
+                        section_area = int(section_fields['section_area'])
+
+                        if section_area > 0:
+                            var_idx_file[section_description] = None
+                            var_idx_n[section_description] = section_area
+
+                    map_data['idx_reference_file'] = var_idx_file
+                    map_data['idx_reference_n'] = var_idx_n
+
                     var_area, var_idx_list, var_idx_file = None, None, None
 
                 # store obj data

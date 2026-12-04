@@ -1,0 +1,176 @@
+{
+  "domain": "Chienti",
+  "parameters": {
+    "epsg": {
+      "destination": 32633
+    },
+    "regrid_method": "legacy",
+    "area_units": "cells",
+    "bounds": [
+      13.103,
+      43.0845,
+      13.7497,
+      43.301
+    ],
+    "expanded_shape": [
+      73,
+      218
+    ]
+  },
+  "outlet": {
+    "area_by_overrides": {
+      "enabled": true,
+      "areas": {
+        "area:1": {
+          "rows": [
+            2,
+            9
+          ],
+          "columns": [
+            210,
+            218
+          ],
+          "label": 11
+        }
+      }
+    },
+    "area_by_hand": {
+      "enabled": false
+    }
+  },
+  "geo": {
+    "pointers": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.pnt.txt"
+    },
+    "area": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.area.txt"
+    },
+    "latitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lat.txt"
+    },
+    "longitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lon.txt"
+    }
+  },
+  "source": {
+    "sections": {
+      "registry_points": {
+        "enabled": false
+      },
+      "user_points": {
+        "database_by_info": {
+          "origin": "north",
+          "enabled": true,
+          "point:1": {
+            "row": 337,
+            "column": 362,
+            "name": "FlomartPolverina_Chienti",
+            "description": "Chienti_FlomartPolverina"
+          },
+          "point:2": {
+            "row": 326,
+            "column": 387,
+            "name": "Diga_Borgiano",
+            "description": "Chienti_Diga_Borgiano"
+          },
+          "point:3": {
+            "row": 312,
+            "column": 409,
+            "name": "Diga_LeGrazie",
+            "description": "Chienti_Diga_LeGrazie"
+          },
+          "point:4": {
+            "row": 306,
+            "column": 415,
+            "name": "FlomartLeGrazie_Chienti",
+            "description": "Chienti_FlomartLeGrazie"
+          },
+          "point:5": {
+            "row": 297,
+            "column": 444,
+            "name": "Chienti1_Chienti",
+            "description": "Chienti_Chienti1"
+          },
+          "point:6": {
+            "row": 288,
+            "column": 472,
+            "name": "FlomartPrimaFiastra_Chienti",
+            "description": "Chienti_FlomartPrimaFiastra"
+          },
+          "point:7": {
+            "row": 284,
+            "column": 482,
+            "name": "FlomartDopoFiastra_Chienti",
+            "description": "Chienti_FlomartDopoFiastra"
+          },
+          "point:8": {
+            "row": 288,
+            "column": 515,
+            "name": "Chienti2_Chienti",
+            "description": "Chienti_Chienti2"
+          },
+          "point:9": {
+            "row": 285,
+            "column": 522,
+            "name": "FlomartTorrione_Chienti",
+            "description": "Chienti_FlomartTorrione"
+          },
+          "point:10": {
+            "row": 285,
+            "column": 532,
+            "name": "FlomartMonteCosaro_Chienti",
+            "description": "Chienti_FlomartMonteCosaro"
+          },
+          "point:11": {
+            "row": 277,
+            "column": 565,
+            "name": "FoceChienti_Chienti",
+            "description": "Chienti_FoceChienti"
+          }
+        },
+        "database_by_areas": {
+          "enabled": false
+        }
+      }
+    },
+    "hazard": {
+      "hazard_time_reference": {
+        "file_directory": "inputs/Chienti",
+        "file_layer": "Chienti_WD_max_T001.tif"
+      },
+      "hazard_time_zero": {
+        "file_directory": "../../../flomart-ws/preprocessing_python/Chienti",
+        "file_layer": "Chienti_WD_max_T000.tif"
+      }
+    },
+    "q_index": {
+      "path": {
+        "file_directory": "inputs/Chienti",
+        "file_layer": "Qindex_bis_Chienti.mat"
+      }
+    }
+  },
+  "destination": {
+    "assignment_areas": {
+      "file_directory": "../../../flomart-ws/preprocessing_python/Chienti",
+      "file_layer": "{domain}_{tag}.{extension}",
+      "tags": {
+        "source_areas": "mappa_aree_allargata_{domain}.mat",
+        "hydraulic_areas": "AreeCompetenza_{domain}.mat",
+        "assignment_areas": "prova_area{domain}.tif",
+        "info": "info_{domain}.mat",
+        "plot_crop": "{domain}_check_crop.png",
+        "plot_delineation": "{domain}_check_delineation.png",
+        "plot_outlet": "{domain}_check_outlet_overrides.png",
+        "plot_hydraulic": "{domain}_check_hydraulic_grid.png"
+      }
+    },
+    "registry_points": {
+      "enabled": false
+    }
+  }
+}

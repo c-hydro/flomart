@@ -1,5 +1,23 @@
 # Changelog
 
+## Version 2.3.1
+
+- Added the Python Assignment Areas and INFO workflows to the main branch.
+  Assignment Areas supports stable automatic point names and the updated
+  Metauro section names. INFO provides separate hydraulic JSON and catchment
+  diagnostics settings, accepts the current regional registry headers, and
+  can filter the registry by basin.
+- Geo accepts Q0 in waterways, gaps, and tiles settings. The abacus can
+  export a supplied Q0 baseline and use it for interpolation. It caps Q0
+  at the first positive nominal raster and logs the affected cell count.
+- Added abacus progress messages for reading layers, checking Q0,
+  calibrating interpolation intervals, and writing period rasters.
+- Added the Metauro MAIN forecast examples and updated MAIN's static and
+  discharge input handling for the new Assignment Areas outputs.
+- Expanded documentation 0.3.0 into an illustrated manual for Geo,
+  Assignment Areas, INFO, and MAIN, with Chienti, Misa, Foglia, and
+  Metauro walkthroughs.
+
 ## Version 2.3.0
 
 ### Geo hazard-map workflow
@@ -24,8 +42,39 @@
   copying, and constant-depth filling. The constant defaults to zero
   metres. Per-gap method lists generate alternative output variants.
 - Added Python abacus interpolation with a configurable start, end, and
-  step. It accepts original or merged nominal rasters and includes scripts
-  to stage and compare results with the MATLAB implementation.
+  step. It preserves requested nominal rasters and uses the legacy
+  MATLAB virtual-lake method for the intermediate periods. The comparison
+  checks nominal rasters against their sources and intermediate maps
+  against the MATLAB output.
+
+### Assignment Areas 0.1.0
+
+- Added the Assignment Areas application and dedicated `flomart-aa` Conda
+  environment. The application maps Continuum upstream areas onto the
+  hydraulic grid and writes the FloMart geography, assignment-area
+  GeoTIFFs, Q0 raster, and optional checkpoint figures.
+- Added Flood-PROOFS section selection inside the reference raster's
+  bounding box, manual section points, and automatic channel candidates
+  filtered by drainage area and selected by stable grid IDs.
+- Added the Metauro example using the merged Q500 map, six registry
+  sections, two manual sections, and one selected drainage-area candidate.
+  The existing settings for other catchments are preserved in the common
+  JSON structure.
+- Added configurable outlet overrides and an optional HAND extension.
+  Overrides take precedence if both methods are enabled. Reports and
+  figures show outlet additions and wet-pixel coverage.
+- Added configurable output tags, selected-section CSV and GeoJSON, a
+  candidate inventory, and an optional updated Flood-PROOFS registry CSV.
+
+### Flood scenario execution
+
+- Added the Metauro INFO example to build the hydraulic section JSON with
+  Assignment Areas IDs and Continuum downstream links.
+- Added Metauro ECMWF0100 and ICON2I execution settings with separate
+  output paths and a common configuration for the hazard abacus and
+  section-specific discharge-to-return-period curves.
+- Preserved underscores in section names when resolving hydrograph files
+  for automatically selected points.
 
 ### Setup and examples
 
@@ -39,6 +88,10 @@
 
 - Added the first Sphinx user guide, version 0.1.0, with a Read the Docs
   build configuration.
+- Updated the Sphinx guide to 0.2.0 with Geo, Assignment Areas, and
+  Execution pages and their separate Conda setups.
+- Added the INFO and MAIN handoff, execution commands, and Metauro
+  archive and abacus requirements to the Read the Docs guide.
 - Converted the root README to Markdown and added links for the
   application and documentation versions, Read the Docs, the citation,
   and the EUPL 1.2 license.

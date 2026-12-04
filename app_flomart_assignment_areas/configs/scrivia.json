@@ -1,0 +1,118 @@
+{
+  "domain": "Scrivia",
+  "parameters": {
+    "epsg": {
+      "destination": 32632
+    },
+    "regrid_method": "legacy",
+    "area_units": "km2",
+    "bounds": [
+      8.93,
+      44.48,
+      9.1,
+      44.68
+    ]
+  },
+  "outlet": {
+    "area_by_overrides": {
+      "enabled": false,
+      "areas": {}
+    },
+    "area_by_hand": {
+      "enabled": false
+    }
+  },
+  "geo": {
+    "pointers": {
+      "file_directory": "inputs/Liguria",
+      "file_layer": "LiguriaDomain.pnt.txt"
+    },
+    "area": {
+      "file_directory": "inputs/Liguria",
+      "file_layer": "LiguriaDomain.area.txt"
+    },
+    "latitude": {
+      "file_directory": "inputs/Liguria",
+      "file_layer": "Data_LiguriaDomain.mat"
+    },
+    "longitude": {
+      "file_directory": "inputs/Liguria",
+      "file_layer": "Data_LiguriaDomain.mat"
+    }
+  },
+  "source": {
+    "sections": {
+      "registry_points": {
+        "enabled": false
+      },
+      "user_points": {
+        "database_by_info": {
+          "origin": "south",
+          "enabled": true,
+          "point:1": {
+            "row": 388,
+            "column": 576,
+            "name": "SCRBUS",
+            "description": "Scrivia_Busalla"
+          },
+          "point:2": {
+            "row": 365,
+            "column": 595,
+            "name": "SCRI01",
+            "description": "Scrivia_Casella"
+          },
+          "point:3": {
+            "row": 418,
+            "column": 582,
+            "name": "SCRISO",
+            "description": "Scrivia_IsolaDelCantone"
+          },
+          "point:4": {
+            "row": 356,
+            "column": 615,
+            "name": "SCRMON",
+            "description": "Scrivia_Montoggio"
+          }
+        },
+        "database_by_areas": {
+          "enabled": false
+        }
+      }
+    },
+    "hazard": {
+      "hazard_time_reference": {
+        "file_directory": "inputs/Scrivia",
+        "file_layer": "Scrivia_WD_max_T001.tif"
+      },
+      "hazard_time_zero": {
+        "file_directory": "../../../flomart-ws/preprocessing_python/Scrivia",
+        "file_layer": "Scrivia_WD_max_T000.tif"
+      }
+    },
+    "q_index": {
+      "path": {
+        "file_directory": "inputs/Liguria",
+        "file_layer": "Data_LiguriaDomain.mat"
+      }
+    }
+  },
+  "destination": {
+    "assignment_areas": {
+      "file_directory": "../../../flomart-ws/preprocessing_python/Scrivia",
+      "file_layer": "{domain}_{tag}.{extension}",
+      "tags": {
+        "source_areas": "mappa_aree_allargata_{domain}.mat",
+        "hydraulic_areas": "AreeCompetenza_{domain}.mat",
+        "assignment_areas": "prova_area{domain}.tif",
+        "info": "info_{domain}.mat",
+        "plot_crop": "{domain}_check_crop.png",
+        "plot_delineation": "{domain}_check_delineation.png",
+        "plot_outlet": "{domain}_check_outlet_overrides.png",
+        "plot_hydraulic": "{domain}_check_hydraulic_grid.png"
+      }
+    },
+    "registry_points": {
+      "enabled": false
+    }
+  }
+}

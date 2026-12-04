@@ -1,0 +1,144 @@
+{
+  "domain": "Foglia",
+  "parameters": {
+    "epsg": {
+      "destination": 32633
+    },
+    "regrid_method": "legacy",
+    "area_units": "cells",
+    "bounds": [
+      12.485,
+      43.776,
+      12.929,
+      43.926
+    ]
+  },
+  "outlet": {
+    "area_by_overrides": {
+      "enabled": true,
+      "areas": {
+        "area:1": {
+          "rows": [
+            3,
+            10
+          ],
+          "columns": [
+            135,
+            145
+          ],
+          "label": 6
+        }
+      }
+    },
+    "area_by_hand": {
+      "enabled": false
+    }
+  },
+  "geo": {
+    "pointers": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.pnt.txt"
+    },
+    "area": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.area.txt"
+    },
+    "latitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lat.txt"
+    },
+    "longitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lon.txt"
+    }
+  },
+  "source": {
+    "sections": {
+      "registry_points": {
+        "enabled": false
+      },
+      "user_points": {
+        "database_by_info": {
+          "origin": "north",
+          "enabled": true,
+          "point:1": {
+            "row": 106,
+            "column": 155,
+            "name": "Bronzo_Foglia",
+            "description": "Foglia_Bronzo"
+          },
+          "point:2": {
+            "row": 108,
+            "column": 190,
+            "name": "FlomartTorreCotogna_Foglia",
+            "description": "Foglia_FlomartTorreCotogna"
+          },
+          "point:3": {
+            "row": 108,
+            "column": 207,
+            "name": "FlomartLaBadia_Foglia",
+            "description": "Foglia_FlomartLaBadia"
+          },
+          "point:4": {
+            "row": 93,
+            "column": 228,
+            "name": "FlomartCasellaMontecchio_Foglia",
+            "description": "Foglia_FlomartCasellaMontecchio"
+          },
+          "point:5": {
+            "row": 92,
+            "column": 241,
+            "name": "Montecchio_Foglia",
+            "description": "Foglia_Montecchio"
+          },
+          "point:6": {
+            "row": 72,
+            "column": 286,
+            "name": "Foglia3_Foglia",
+            "description": "Foglia_Foce"
+          }
+        },
+        "database_by_areas": {
+          "enabled": false
+        }
+      }
+    },
+    "hazard": {
+      "hazard_time_reference": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Foglia",
+        "file_layer": "Foglia_WD_max_T001.tif"
+      },
+      "hazard_time_zero": {
+        "file_directory": "../../../flomart-ws/preprocessing_python/Foglia",
+        "file_layer": "Foglia_WD_max_T000.tif"
+      }
+    },
+    "q_index": {
+      "drained_area": {
+        "file_directory": "inputs/Foglia",
+        "file_layer": "Mappa_aree_drenate.asc"
+      },
+      "coefficient": 1.6119,
+      "exponent": 0.9735
+    }
+  },
+  "destination": {
+    "assignment_areas": {
+      "file_directory": "../../../flomart-ws/preprocessing_python/Foglia",
+      "file_layer": "{domain}_{tag}.{extension}",
+      "tags": {
+        "source_areas": "mappa_aree_allargata_{domain}.mat",
+        "hydraulic_areas": "AreeCompetenza_{domain}.mat",
+        "assignment_areas": "prova_area{domain}.tif",
+        "info": "info_{domain}.mat",
+        "plot_crop": "{domain}_check_crop.png",
+        "plot_delineation": "{domain}_check_delineation.png",
+        "plot_outlet": "{domain}_check_outlet_overrides.png",
+        "plot_hydraulic": "{domain}_check_hydraulic_grid.png"
+      }
+    },
+    "registry_points": {
+      "enabled": false
+    }
+  }
+}

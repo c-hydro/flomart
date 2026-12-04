@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="89" height="20" viewBox="0 0 89 20" role="img">
-  <title>FloMart: 2.3.0</title>
+  <title>FloMart: 2.3.1</title>
   <rect width="89" height="20" rx="3" fill="#40464e"/>
   <path d="M49 0h37a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-37z" fill="#175b91"/>
   <g fill="#fff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle">
     <text x="24.5" y="14">FloMart</text>
-    <text x="69" y="14">2.3.0</text>
+    <text x="69" y="14">2.3.1</text>
   </g>
 </svg>

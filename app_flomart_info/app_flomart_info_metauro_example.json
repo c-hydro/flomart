@@ -1,0 +1,102 @@
+{
+  "flag": {
+    "flag_cleaning_ancillary_geo_data": true,
+    "flag_cleaning_ancillary_geo_analysis": true,
+    "flag_cleaning_ancillary_river_data": true
+  },
+  "template": {
+    "section_name": "string_section_name"
+  },
+  "parameters": {
+    "section_domain": "Metauro",
+    "exit_sides": "",
+    "acc_thr" : 400,
+    "flow_direction_map" : [8, 9, 6, 3, 2, 1, 4, 7],
+    "proj_degree": "EPSG:4326",
+    "proj_meters": "EPSG:32632"
+  },
+  "data": {
+    "source": {
+      "raster": {
+        "terrain": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.dem.txt"
+        },
+        "flow_directions": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.pnt.txt"
+        },
+        "channel_network": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.choice.txt"
+        },
+        "area_cell": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.areacell.txt"
+        },
+        "area": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.area.txt"
+        },
+        "q_index": {
+          "folder_name": "../flomart-ws/data_info/gridded/",
+          "file_name": "marche.q_index.txt"
+        }
+      },
+      "vector": {
+        "sections": {
+          "folder_name": "../flomart-ws/data_static/opchain_marche/assignment_areas_data/Metauro/",
+          "file_name": "fp_sections_marche_flomart_UPD.csv"
+        }
+      }
+    },
+    "ancillary": {
+      "geo_data": {
+        "folder_name": "../flomart-ws/data_info/ancillary/metauro/",
+        "file_name": "geo_data.workspace"
+      },
+      "geo_analysis": {
+        "folder_name": "../flomart-ws/data_info/ancillary/metauro/",
+        "file_name": "geo_analysis.workspace"
+      },
+      "river": {
+        "folder_name": "../flomart-ws/data_info/ancillary/metauro/",
+        "file_name": "river_data.workspace"
+      }
+    },
+    "destination": {
+      "raster": {
+        "mask": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "marche.{section_name}.mask.tiff"
+        },
+        "channel_network_order": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "marche.{section_name}.channel_network_order.tiff"
+        },
+        "channel_network_binary": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "marche.{section_name}.channel_network_binary.tiff"
+        },
+        "channel_network_skeleton": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "marche.{section_name}.channel_network_skeleton.tiff"
+        },
+        "channel_network_connection": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "marche.{section_name}.channel_network_connections.pickle"
+        }
+      },
+      "vector": {
+        "sections": {
+          "folder_name": "../flomart-ws/data_info/info/metauro/",
+          "file_name": "fp_sections_marche_upd_2.csv"
+        }
+      }
+    }
+  },
+  "log": {
+    "folder_name": "../flomart-ws/log/",
+    "file_name": "app_flomart_info_metauro.log"
+  }
+}

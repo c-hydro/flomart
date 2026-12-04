@@ -1,4 +1,4 @@
-clc; clear;
+areclc; clear;
 clear all
 close all
 

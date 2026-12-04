@@ -596,7 +596,10 @@ class DriverScenario:
 
                         if domain_section_key in list(domain_geo_idx_file.keys()):
                             idx_file = domain_geo_idx_file[domain_section_key]
-                            idx_collections = read_obj(idx_file)
+                            if idx_file is not None:
+                                idx_collections = read_obj(idx_file)
+                            else:
+                                idx_collections = np.argwhere(domain_geo_data == domain_idx_n)
                         else:
                             idx_collections = np.argwhere(domain_geo_data == domain_idx_n)
 

@@ -461,12 +461,7 @@ class DriverDischarge:
 
                         section_name_all, section_name_part1, section_name_part2 = None, None, None
                         if '_' in section_name_step:
-                            section_name_parts = section_name_step.split('_')
-                            if section_name_parts.__len__() == 2:
-                                section_name_part1, section_name_part2 = section_name_parts[0], section_name_parts[1]
-                            else:
-                                log_stream.error(' ===> Section name must be defined by two elements')
-                                raise RuntimeError('Define string using two elements with "_" separator')
+                            section_name_part1, section_name_part2 = section_name_step.split('_', 1)
                         else:
                             section_name_all = deepcopy(section_name_step)
 
@@ -647,15 +642,33 @@ class DriverDischarge:
                         time_series_collections = section_data_collections[section_description]
                         if scenario_boundary is not None:
                             if scenario_boundary == 'both':
+
                                 if time_series_collections is not None:
                                     time_series_selected = time_series_collections[time_first_select:time_last_select]
                                 else:
                                     time_series_selected = None
 
                             elif scenario_boundary == 'right':
-                                time_series_selected = time_series_collections[:time_last_select]
+
+                                if time_series_collections is not None:
+                                    time_series_selected = time_series_collections[:time_last_select]
+                                else:
+                                    time_series_selected = None
+
                             elif scenario_boundary == 'left':
-                                time_series_selected = time_series_collections[time_first_select:]
+
+                                if time_series_collections is not None:
+                                    time_series_selected = time_series_collections[time_first_select:]
+                                else:
+                                    time_series_selected = None
+
+                            elif scenario_boundary == 'not_defined':
+
+                                if time_series_collections is not None:
+                                    time_series_selected = deepcopy(time_series_collections)
+                                else:
+                                    time_series_selected = None
+
                             else:
                                 log_stream.error(' ===> Scenario boundary method "' + scenario_boundary +
                                                  '" is not supported')

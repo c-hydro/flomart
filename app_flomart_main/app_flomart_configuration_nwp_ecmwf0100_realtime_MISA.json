@@ -4,17 +4,17 @@
       "title": "FLOMART",
       "web-site": "",
       "source": "Python application developed by CIMA Research Foundation",
-      "history": "2.1.1 [20220701]",
+      "history": "2.2.1 [20241215",
       "project-info": "flomart",
       "algorithm": ""
     },
     "flags": {
       "cleaning_static_data": false,
-      "cleaning_ancillary_data_discharge_obs": false,
-      "cleaning_ancillary_data_discharge_sim": false,
-      "cleaning_ancillary_data_scenario_info": false,
-      "cleaning_ancillary_data_scenario_file": false,
-      "cleaning_ancillary_data_scenario_maps": false,
+      "cleaning_ancillary_data_discharge_obs": true,
+      "cleaning_ancillary_data_discharge_sim": true,
+      "cleaning_ancillary_data_scenario_info": true,
+      "cleaning_ancillary_data_scenario_file": true,
+      "cleaning_ancillary_data_scenario_maps": true,
       "cleaning_dynamic_plot": true,
       "cleaning_dynamic_data": true
     },

@@ -1,0 +1,158 @@
+{
+  "domain": "Misa",
+  "parameters": {
+    "epsg": {
+      "destination": 32633
+    },
+    "regrid_method": "legacy",
+    "area_units": "cells",
+    "bounds": [
+      12.99,
+      43.54,
+      13.24,
+      43.73
+    ],
+    "projected_bounds": [
+      337600.9782188515,
+      4822833.996939564,
+      358247.6771757732,
+      4843478.727622029
+    ]
+  },
+  "outlet": {
+    "area_by_overrides": {
+      "enabled": true,
+      "areas": {
+        "area:1": {
+          "rows": [
+            3,
+            15
+          ],
+          "columns": [
+            50,
+            82
+          ],
+          "label": 6
+        },
+        "area:2": {
+          "rows": [
+            16,
+            32
+          ],
+          "columns": [
+            70,
+            82
+          ],
+          "label": 6
+        }
+      }
+    },
+    "area_by_hand": {
+      "enabled": false
+    }
+  },
+  "geo": {
+    "pointers": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.pnt.txt"
+    },
+    "area": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.area.txt"
+    },
+    "choice": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.choice.txt"
+    },
+    "latitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lat.txt"
+    },
+    "longitude": {
+      "file_directory": "../../../flomart-ws/data_info/gridded",
+      "file_layer": "marche.lon.txt"
+    }
+  },
+  "source": {
+    "sections": {
+      "registry_points": {
+        "enabled": false
+      },
+      "user_points": {
+        "database_by_info": {
+          "origin": "north",
+          "enabled": true,
+          "point:1": {
+            "row": 162,
+            "column": 345,
+            "name": "Nevola_Misa",
+            "description": "Misa_Nevola"
+          },
+          "point:2": {
+            "row": 181,
+            "column": 347,
+            "name": "FlomartContradaMolino_Misa",
+            "description": "Misa_FlomartContradaMolino"
+          },
+          "point:3": {
+            "row": 161,
+            "column": 368,
+            "name": "FlomartCasine_Misa",
+            "description": "Misa_FlomartCasine"
+          },
+          "point:4": {
+            "row": 158,
+            "column": 367,
+            "name": "FlomartBrugnetto_Misa",
+            "description": "Misa_FlomartBrugnetto"
+          },
+          "point:5": {
+            "row": 155,
+            "column": 374,
+            "name": "Misa_Misa",
+            "description": "Misa_Misa"
+          },
+          "point:6": {
+            "row": 137,
+            "column": 390,
+            "name": "PonteGaribaldi_Misa",
+            "description": "Misa_PonteGaribaldi"
+          }
+        },
+        "database_by_areas": {
+          "enabled": false
+        }
+      }
+    },
+    "hazard": {
+      "hazard_time_reference": {
+        "file_directory": "../../../flomart-ws/data_static/opchain_marche/hazard_data/Abaco_Misa",
+        "file_layer": "Misa_MS_hazmap_T001.tif"
+      },
+      "hazard_time_zero": {
+        "file_directory": "../../../flomart-ws/preprocessing_python/Misa",
+        "file_layer": "Misa_MS_hazmap_T000.tif"
+      }
+    },
+    "q_index": {}
+  },
+  "destination": {
+    "assignment_areas": {
+      "file_directory": "../../../flomart-ws/preprocessing_python/Misa",
+      "file_layer": "{domain}_{tag}.{extension}",
+      "tags": {
+        "source_areas": "mappa_aree_allargata_{domain}.mat",
+        "hydraulic_areas": "AreeCompetenza_{domain}.mat",
+        "assignment_areas": "prova_area{domain}.tif",
+        "info": "info_{domain}.mat",
+        "plot_crop": "{domain}_check_crop.png",
+        "plot_delineation": "{domain}_check_delineation.png",
+        "plot_outlet": "{domain}_check_outlet_overrides.png",
+        "plot_hydraulic": "{domain}_check_hydraulic_grid.png"
+      }
+    },
+    "registry_points": {
+      "enabled": false
+    }
+  }
+}
