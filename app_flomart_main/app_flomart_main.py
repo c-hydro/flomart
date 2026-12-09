@@ -60,8 +60,8 @@ log_stream = logging.getLogger(logger_name)
 
 # -------------------------------------------------------------------------------------
 # Algorithm information
-alg_version = '2.3.1'
-alg_release = '2026-12-04'
+alg_version = '2.3.2'
+alg_release = '2026-12-10'
 alg_name = 'FLOMART'
 # -------------------------------------------------------------------------------------
 

@@ -1,6 +1,16 @@
 Release notes
 =============
 
+0.4.0
+-----
+
+* Documented Geo quantile extraction, including grid alignment,
+  NoData fallbacks, and preparation of a MAIN regional calibration CSV.
+* Documented geographic MAT-to-NetCDF4 conversion and QGIS inspection
+  for Metauro and Misa.
+* Expanded MAIN setup, calibration, run commands, and output
+  interpretation with a worked Metauro forecast configuration.
+
 0.3.0
 -----
 

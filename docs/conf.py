@@ -2,7 +2,7 @@
 
 project = "FloMart"
 author = "CIMA Hydrology and Hydraulics"
-version = "0.3.0"
+version = "0.4.0"
 release = version
 language = "en"
 root_doc = "index"

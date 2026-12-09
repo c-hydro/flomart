@@ -2,9 +2,9 @@
 
 <img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
 
-[![FloMart version 2.3.1](.github/badges/flomart-version.svg)](CHANGELOG.md)
+[![FloMart version 2.3.2](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
-[![Documentation version 0.3.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
+[![Documentation version 0.4.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
 [![Cite FloMart](.github/badges/citation.svg)](CITATION.cff)
 [![EUPL 1.2 license](.github/badges/license.svg)](LICENSE.md)
@@ -23,6 +23,8 @@ paths for your installation.
 | --- | --- | --- |
 | Geo | OpenStreetMap waterways, gap geometry, merged depth tiles, and the abacus | [Geo launchers](app_flomart_geo/README.md), [manual](docs/geo-workflow.rst) |
 | Assignment Areas | Hydraulic assignment grid, ``info_<domain>.mat``, and selected-section metadata | [Assignment Areas](app_flomart_assignment_areas/README.md), [manual](docs/assignment-areas.rst) |
+| Geo quantiles | Regional discharge CSV sampled at the selected control sections | [Extraction guide](docs/geo-quantiles.rst) |
+| Geo NetCDF | Georeferenced assignment-area raster and section metadata in NetCDF4 | [Conversion guide](docs/geo-info-netcdf.rst) |
 | INFO | Hydraulic section JSON for MAIN, or section masks and channel diagnostics | [INFO](app_flomart_info/README.md), [manual](docs/section-info.rst) |
 | MAIN | Flood scenario GeoTIFF, section summary, and time series | [MAIN](app_flomart_main/README.md), [manual](docs/flood-scenarios.rst) |
 
@@ -42,7 +44,7 @@ and the handoff between procedures.
 - [Chienti](docs/examples/chienti.rst) shows the archived three-subdomain abacus, control sections, and November 2013 scenarios.
 - [Misa](docs/examples/misa.rst) follows manual section selection, outlet rectangles, and an archived ECMWF0100 run.
 - [Foglia](docs/examples/foglia.rst) follows the reference hazard layers, section diagnostics, and the November 2013 hydrographs and scenario.
-- [Metauro](docs/examples/metauro.rst) covers gaps, Q0, registry and automatic points, HAND, INFO, and the requirements for a complete MAIN run.
+- [Metauro](docs/examples/metauro.rst) follows the hazard abacus, HAND and assignment areas, NetCDF export, regional discharge quantiles, and forecast execution.
 
 ## Build the manual
 

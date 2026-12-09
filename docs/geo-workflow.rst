@@ -20,6 +20,8 @@ tiles before interpolation.
    geo-gaps
    geo-tiles
    geo-abacus
+   geo-quantiles
+   geo-info-netcdf
 
 Run the launchers from the repository root after setting up the Geo
 environment. Each launcher accepts ``--config PATH``. For waterways,
@@ -28,3 +30,7 @@ gaps, and tiles, add the periods you intend to run to the selected JSON's
 order and names in gaps and tiles. See :doc:`examples/metauro` for a
 worked sequence and :doc:`examples/chienti` for the historical
 three-subdomain workflow.
+
+After defining control sections with :doc:`assignment-areas`, extract
+section discharges from regional grids with :doc:`geo-quantiles`.
+Use :doc:`geo-info-netcdf` to inspect the geographic MAT in NetCDF tools.

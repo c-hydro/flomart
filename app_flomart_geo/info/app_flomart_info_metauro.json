@@ -1,0 +1,14 @@
+{
+  "domain": "Metauro",
+  "source": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/info",
+    "file_layers": "info_{domain}.mat"
+  },
+  "destination": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/info",
+    "file_layers": "info_{domain}.nc"
+  },
+  "parameters": {
+    "raster_row_order": "north_to_south"
+  }
+}

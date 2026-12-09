@@ -9,7 +9,10 @@ Version:       '1.5.0'
 
 # ----------------------------------------------------------------------------------------------------------------------
 # libraries
+import csv
 import logging
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 
@@ -21,12 +24,19 @@ from scipy.interpolate import interp1d # MATTEO: added this for linear interpola
 
 # Logging
 log_stream = logging.getLogger(logger_name)
+DEFAULT_QUANTILES_FILE = Path(__file__).with_name('flomart_quantiles.csv')
+DEFAULT_REGIONAL_COEFFICIENTS = (0.5239, 1.0433, 1.16)
 # ----------------------------------------------------------------------------------------------------------------------
 
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Method to get tr parameters
-def get_tr_params(section_name):
+def get_tr_params(section_name, mode='default', file_name=None):
+    """Return (a, b, correction_factor, tr, qr) for an operational section tag."""
+    if mode == 'csv':
+        return get_tr_params_csv(section_name, DEFAULT_QUANTILES_FILE if file_name is None else Path(file_name))
+    if mode not in ('default', 'csv'):
+        raise ValueError(f'Unsupported return-period parameter mode: {mode!r}. Use default or csv.')
 
     # initialize parameters
     par_a, par_b, par_correction_factor, tr, qr = None, None, None, None, None
@@ -101,12 +111,80 @@ def get_tr_params(section_name):
     elif section_name == 'Misa_FlomartContradaMolino':
         tr = [0, 5, 10, 20, 50, 100, 200, 500]
         qr = [0, 289, 354, 416, 486, 526, 563, 656]
+    elif section_name == 'Metauro_FlomartCalcinelliLaghi':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 44.2, 67.0, 82.4, 96.3, 111.4, 122.1, 128.4, 132.9]
+    elif section_name == 'Metauro_FlomartVillaFurlo':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 204.2, 324.3, 428.0, 492.8, 697.5, 928.2, 1017.9, 1124.7]
+    elif section_name == 'Metauro_ConfluenzaMetauroCandigliano':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 205.6, 328.0, 429.8, 494.8, 700.7, 953.4, 1025.6, 1140.4]
+    elif section_name == 'SanLazzaro_Diga':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 291.5, 474.1, 645.2, 847.9, 1141.1, 1398.2, 1471.7, 1637.3]
+    elif section_name == 'Metauro_Fossombrone':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 279.6, 454.5, 609.6, 660.5, 977.4, 1281.3, 1346.5, 1493.5]
+    elif section_name == 'Metauro_FlomartPianDiRose':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 293.8, 475.9, 631.3, 768.4, 1026.2, 1342.1, 1398.6, 1520.6]
+    elif section_name == 'Tavernelle_Diga':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 302.3, 483.4, 647.2, 802.0, 1070.5, 1359.7, 1430.0, 1540.5]
+    elif section_name == 'Metauro_Metauro':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 297.5, 474.3, 638.1, 808.5, 974.6, 1271.5, 1365.5, 1437.5]
+    elif section_name == 'Metauro_FoceMetauro':
+        tr = [0, 2, 5, 10, 20, 50, 100, 150, 200]
+        qr = [0, 307.3, 489.4, 659.5, 840.6, 1020.9, 1314.2, 1411.3, 1485.7]
     else:
-        par_a, par_b = 0.5239, 1.0433
-        par_correction_factor = 1.16
+        par_a, par_b, par_correction_factor = DEFAULT_REGIONAL_COEFFICIENTS
 
     return par_a, par_b, par_correction_factor, tr, qr
 # ----------------------------------------------------------------------------------------------------------------------
+
+
+def get_tr_params_csv(section_name, file_name):
+    """Read available quantiles from the CSV row matching section_tag."""
+    with file_name.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames or []
+        if 'section_tag' not in fields:
+            raise ValueError(f'{file_name}: missing section_tag column')
+        try:
+            quantile_fields = sorted((int(field[2:]), field) for field in fields if field.startswith('q:'))
+        except ValueError as error:
+            raise ValueError(f'{file_name}: quantile columns must use q:<return period>') from error
+        periods = [period for period, _ in quantile_fields]
+        if not periods or periods[0] < 0 or len(periods) != len(set(periods)):
+            raise ValueError(f'{file_name}: expected distinct nonnegative return periods')
+        matches = [row for row in reader if row['section_tag'] == section_name]
+
+    if not matches:
+        return (*DEFAULT_REGIONAL_COEFFICIENTS, None, None)
+    if len(matches) > 1:
+        raise ValueError(f'{file_name}: duplicate section_tag {section_name!r}')
+    tr, qr = [], []
+    for period, field in quantile_fields:
+        raw = matches[0][field]
+        if raw is None:
+            raise ValueError(f'{file_name}: incomplete row for {section_name!r}')
+        if not raw.strip():
+            continue
+        try:
+            value = float(raw)
+        except ValueError as error:
+            raise ValueError(f'{file_name}: invalid {field} for {section_name!r}: {raw!r}') from error
+        if not np.isfinite(value) or value < 0:
+            raise ValueError(f'{file_name}: invalid {field} for {section_name!r}: {raw!r}')
+        tr.append(period)
+        qr.append(value)
+    if len(tr) < 2:
+        raise ValueError(f'{file_name}: at least two quantiles are required for {section_name!r}')
+    if any(upper <= lower for lower, upper in zip(qr, qr[1:])):
+        raise ValueError(f'{file_name}: discharge must increase with return period for {section_name!r}')
+    return None, None, None, tr, qr
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -192,7 +270,9 @@ def cmp_tr_general(section_discharge_idx, section_discharge_value,
 
         log_stream.info(' --------> Apply linear interpolation to compute tr ... ')
 
-        fx_scenario_tr = interp1d(section_tr_par_qr, section_tr_par_tr)
+        fx_scenario_tr = interp1d(
+            section_tr_par_qr, section_tr_par_tr, bounds_error=False,
+            fill_value=(section_tr_par_tr[0], section_tr_par_tr[-1]))
         section_scenario_tr_tmp = fx_scenario_tr(section_discharge_value)
 
         log_stream.info(' --------> Apply linear interpolation to compute tr ... DONE')

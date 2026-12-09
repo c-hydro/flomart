@@ -1,0 +1,28 @@
+{
+  "domain": "Metauro",
+  "source": {
+    "sections": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/assignment_areas_data/{domain}",
+      "file_layers": "sections_{domain}.csv"
+    },
+    "choice": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/geo_data/gridded",
+      "file_layers": "marche.choice.txt"
+    },
+    "quantiles": {
+      "file_directory": "../../../flomart-ws/data_static/opchain_marche/regionalizzazione",
+      "file_layers": "Mappa_quantili_T{T}.asc",
+      "times": [2, 5, 10, 20, 50, 100, 150, 200]
+    }
+  },
+  "destination": {
+    "file_directory": "../../../flomart-ws/data_static/opchain_marche/regionalizzazione",
+    "file_layers": "quantiles_{domain}.csv"
+  },
+  "parameters": {
+    "quantile_grid_offset_cells": [0.5, -0.5],
+    "nodata_fallback_cells": {
+      "Diga_Tavernelle": {"row": 130, "column": 283}
+    }
+  }
+}

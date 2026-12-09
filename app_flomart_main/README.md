@@ -13,8 +13,25 @@ discharge, the maximum over the analysis period, and weighted hazard maps.
 | ICON2I | [app_flomart_configuration_nwp_icon2i_realtime_METAURO.json](app_flomart_configuration_nwp_icon2i_realtime_METAURO.json) | Set the simulated discharge archive path, filename pattern, and cycle time for your ICON2I-driven hydrological products. |
 
 Both settings use paths relative to the repository root for FloMart data.
-The hydrological archive paths follow the existing Marche ECMWF layout.
+The hydrological archive paths expect a sibling `hmc-ws` directory.
+Set the source folders to match your ECMWF0100 or ICON2I archive.
 Each model writes separate caches, maps, summaries, time series, and logs.
+
+## Regional quantile sources
+
+Both Metauro settings use `tr_params_mode: csv` with the bundled regional
+curves. With `tr_method` set to `method_regional`, set
+`algorithm.ancillary.tr_params_mode` to `default` for the Python curves in
+`lib_utils_tr.py` or to `csv` for [flomart_quantiles.csv](flomart_quantiles.csv).
+You can set `algorithm.ancillary.tr_params_file` to another CSV path.
+Relative override paths resolve from the run's working directory.
+
+`section_tag` is the operational section description used in the lookup.
+Each `q:<period>` column holds a discharge quantile in cubic metres per
+second. A blank cell indicates an unavailable quantile for that section.
+Sections absent from the table use the regional formula coefficients.
+See the [calibration guide](../docs/flood-scenarios.rst#calibrate-discharge-to-return-period)
+to prepare this CSV from a [Geo quantile extraction](../docs/geo-quantiles.rst).
 
 ## Prepare the inputs
 

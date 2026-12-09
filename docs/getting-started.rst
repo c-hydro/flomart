@@ -50,7 +50,10 @@ Follow the files through the workflow
 3. Generate and review the hydraulic section graph with
    :doc:`section-info`. Use the MAT and JSON from the same
    section selection.
-4. Configure :doc:`flood-scenarios` with those products, the calibrated
+4. If you have precomputed regional discharge maps, use
+   :doc:`geo-quantiles` to prepare section calibration values. Use
+   :doc:`geo-info-netcdf` when you need the assignment geography in QGIS.
+5. Configure :doc:`flood-scenarios` with those products, the calibrated
    discharge-to-period method, and the discharge archive. Start with one
    cycle, then inspect the scenario and section summary.
 

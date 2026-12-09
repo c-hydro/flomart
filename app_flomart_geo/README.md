@@ -10,6 +10,8 @@ Use **waterways → gaps → tiles** to build a basin-wide water-depth raster fr
 | [hazard_gaps](hazard_gaps/README.md) | Prepare gap masks and geometry for each nominal return period | Labeled mask, river raster, reference points, and manifest |
 | [hazard_tiles](hazard_tiles/README.md) | Merge the original tiles and fill missing depths inside the gap mask | Water-depth mosaic, fill patch, and filled-area mask |
 | [hazard_abacus](hazard_abacus/README.md) | Interpolate depth maps between nominal return periods | GeoTIFF per requested return period |
+| [info](info/README.md) | Convert geographic info MAT files | NetCDF4 with assignment maps and section metadata |
+| [quantiles](quantiles/README.md) | Sample regional discharge quantile maps at the chosen section cells | CSV with one row per section |
 | [utils](utils/) | Shared Python code and launcher helpers called by the applications | Grid, configuration, OpenStreetMap, and gap-processing utilities |
 
 ## 1. Set up the environment
@@ -21,6 +23,8 @@ Run the following examples from the repository root. Create the shared Conda env
 ```
 
 By default, the setup script and launchers use `../.conda/flomart-geo`, relative to the repository root. The launchers check this path and stop before Python starts if it is missing. Set `FLOMART_GEO_PREFIX` to use a different installation directory. The environment is defined in [environment_geo.yml](../environment_geo.yml).
+
+Run `./setup_conda_flomart_geo.sh --update` if an existing environment is missing NetCDF4.
 
 The Metauro examples read data from a sibling `flomart-ws` directory. Supply the original water-depth GeoTIFFs or edit the JSON paths for your data. Include each return period you plan to run in `source.times` of the relevant configurations. The main example below uses Q500.
 
@@ -106,3 +110,10 @@ app_flomart_geo/hazard_abacus/app_flomart_abacus_exec.sh \
 ```
 
 The [abacus README](hazard_abacus/README.md) also explains the Q0 baseline and the MATLAB comparison.
+
+## Extract section quantiles and export geography
+
+After running Assignment Areas, use the [quantiles launcher](quantiles/README.md)
+to sample discharge grids at the selected sections. Use the
+[geographic info converter](info/README.md) to inspect the assignment
+geography and section metadata in NetCDF4.
