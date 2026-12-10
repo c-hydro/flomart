@@ -7,9 +7,10 @@
 - `app_flomart_assignment_areas/` builds the Python assignment areas with its dedicated
   `flomart-aa` Conda environment. Create it from the repository root with
   `./setup_conda_flomart_assignement_areas.sh`.
-- `app_flomart_geo/` contains waterways, hazard gaps, hazard tiles, and hazard
-  abacus. Shared code belongs in `app_flomart_geo/utils/`. Shared workflow
-  figures used in the published manual live in `docs/images/`.
+- `app_flomart_geo/` contains waterways, hazard gaps, hazard tiles, hazard
+  abacus, and quantiles. The tools for geographic conversion and section
+  management live in `app_flomart_geo/tools/`. Shared Geo code belongs in
+  `app_flomart_geo/utils/`. Published workflow figures live in `docs/images/`.
 - `docs/` contains the Sphinx user guide. `.readthedocs.yaml` configures the
   hosted build.
 

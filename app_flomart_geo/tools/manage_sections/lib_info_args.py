@@ -22,8 +22,8 @@ time_format_algorithm = '%Y-%m-%d %H:%M'
 time_machine = pd.Timestamp.now
 
 # logging information
-logger_name = 'app_flomart_info'
-logger_file = 'app_flomart_info.txt'
+logger_name = 'manage_sections'
+logger_file = 'manage_sections.txt'
 logger_handle = 'file'  # 'file' or 'stream'
 logger_format = '%(asctime)s %(name)-12s %(levelname)-8s %(message)-80s ' \
                 '%(filename)s:[%(lineno)-6s - %(funcName)-20s()] '

@@ -1,0 +1,12 @@
+{
+  "mode": "assignment_areas",
+  "domain": "Metauro",
+  "source": {
+    "sections": "../../../../flomart-ws/data_static/opchain_marche/assignment_areas_data/Metauro/sections_Metauro.csv",
+    "pointers": "../../../../flomart-ws/data_static/opchain_marche/geo_data/gridded/marche.pnt.txt"
+  },
+  "destination": {
+    "hydraulic_info": "../../../../flomart-ws/data_static/opchain_marche/assignment_areas_data/Metauro/info_Metauro.json"
+  },
+  "observed_sections": {}
+}

@@ -8,7 +8,7 @@ supplies the discharge series for those same sections. FloMart selects
 and combines precomputed depth maps, so the operational run does not
 rerun the hydraulic solver for each forecast cycle.
 
-.. figure:: images/hydraulic-modelling.jpg
+.. figure:: /images/hydraulic-modelling.jpg
    :alt: Workflow from a hydraulic model to nominal water-depth maps
 
    Preparing nominal hazard maps with a two-dimensional hydraulic model.
@@ -47,7 +47,7 @@ summary JSON to inspect the discharge and selected periods by section,
 and the time-series JSON when the sequence of values matters. The
 return-period relationship and forecast inputs remain case-specific.
 
-See :doc:`flood-scenarios` for operating settings and :doc:`examples`
+See :doc:`/application/index` for operating settings and :doc:`/examples`
 for the annotated case studies. The historical workflow and figures in
 this guide are adapted from the 2022 CIMA FloMart manual by Matteo
 Darienzo, Fabio Delogu, Simone Gabellani, Rocco Masi, Francesco

@@ -1,10 +1,10 @@
 Worked examples
 ===============
 
-The four Marche case studies illustrate different ways to prepare
-static inputs and inspect the scenario. The named JSON configurations
-are included in the repository. Supply the applicable hydraulic and
-hydrological datasets before running each case.
+The Marche and Liguria case studies illustrate different ways to
+prepare static inputs, select discharge sources, and inspect flood
+scenarios. Supply the applicable hydraulic and hydrological datasets
+before running a case.
 
 .. toctree::
    :maxdepth: 1
@@ -13,3 +13,5 @@ hydrological datasets before running each case.
    examples/misa
    examples/foglia
    examples/metauro
+   examples/entella
+   examples/roja

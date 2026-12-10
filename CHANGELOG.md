@@ -1,5 +1,33 @@
 # Changelog
 
+## Documentation 0.4.1
+
+- Grouped the Read the Docs manual under Geo, Areas, and Application.
+  Added expandable Waterways, Hazard, Quantiles, and Tools pages with
+  arguments, settings, algorithms, and outputs.
+- Gave the relocated MAT-to-NetCDF converter and section manager
+  distinct Python entry points under `app_flomart_geo/tools/` and
+  updated their example paths.
+- Centred the logo and added illustrated Entella and Roja case studies.
+  Their archived figures are stored under `docs/images/`.
+
+## Version 2.3.1 maintenance branch
+
+- Added the Geo quantiles app. It validates the regional rasters against
+  the Continuum choice grid, samples discharge at Assignment Areas
+  sections, and exports a CSV by return period. The Metauro example
+  includes an upstream fallback cell for the Tavernelle dam.
+- Added the Geo geographic INFO converter for classic and v7.3 MAT files.
+  The Metauro and Misa examples export georeferenced assignment areas,
+  coarse maps, and section metadata to NetCDF4.
+- Added an optional regional quantile CSV source for MAIN, with built-in
+  and bundled CSV curves for all nine Metauro sections. Regional curve
+  interpolation uses endpoint periods outside the calibrated range.
+  Corrected the second coefficient used with the regional formula and
+  fixed MATLAB v7.3 section text decoding with NumPy 2.
+- Updated the Metauro ECMWF0100 and ICON2I settings and expanded manual
+  0.4.0 with the quantile, NetCDF, and MAIN workflows.
+
 ## Version 2.3.1
 
 - Added the Python Assignment Areas and INFO workflows to the main branch.

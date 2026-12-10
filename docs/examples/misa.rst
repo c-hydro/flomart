@@ -11,32 +11,32 @@ outlet rectangles extend the downstream area's label.
      app_flomart_assignment_areas/app_flomart_assignment_areas_main.py \
      --config app_flomart_assignment_areas/configs/misa.json --check-plots
 
-.. figure:: ../images/misa-flomart-inquadramento.jpeg
+.. figure:: /images/misa-flomart-inquadramento.jpeg
    :alt: Map showing the Misa case-study area
 
    Overview of the Misa case-study extent.
 
-.. figure:: ../images/misa-area.jpeg
+.. figure:: /images/misa-area.jpeg
    :alt: Misa area map used for the case study
 
    Misa case-study area for locating the control sections.
 
-.. figure:: ../images/misa-crop.png
+.. figure:: /images/misa-crop.png
    :alt: Misa Continuum crop and the six control sections
 
    Confirm the crop and section locations on the input grid.
 
-.. figure:: ../images/misa-delineation.png
+.. figure:: /images/misa-delineation.png
    :alt: Misa area labels before applying the outlet extensions
 
    Check the traced areas before the two downstream overrides.
 
-.. figure:: ../images/misa-outlet-overrides.png
+.. figure:: /images/misa-outlet-overrides.png
    :alt: Misa downstream cells added by configured rectangles
 
    Compare the original labels with the outlet overrides.
 
-.. figure:: ../images/misa-hydraulic-grid.png
+.. figure:: /images/misa-hydraulic-grid.png
    :alt: Misa projected assignment areas on the reference hazard grid
 
    Inspect the final labels and wet-cell coverage on the target grid.
@@ -52,7 +52,7 @@ rerunning the archived cycle.
      -settings_file app_flomart_main/app_flomart_configuration_nwp_ecmwf0100_realtime_MISA.json \
      -time "2024-11-27 13:00"
 
-.. figure:: ../images/misa-2024-scenario.png
+.. figure:: /images/misa-2024-scenario.png
    :alt: Water-depth map from the archived Misa forecast cycle
 
    Archived Misa depth raster for 27 November 2024 at 13:00.

@@ -290,7 +290,10 @@ class DriverGeo:
             if self.method_tr == 'method_regional':
 
                 section_par_a, section_par_b, section_par_correction_factor, \
-                    section_par_tr, section_par_qr = get_tr_params(section_name_ref)
+                    section_par_tr, section_par_qr = get_tr_params(
+                        section_name_ref,
+                        mode=self.alg_ancillary.get('tr_params_mode', 'default'),
+                        file_name=self.alg_ancillary.get('tr_params_file'))
 
                 section_info[section_tag_ref]['section_par_a'] = section_par_a
                 section_info[section_tag_ref]['section_par_b'] = section_par_b

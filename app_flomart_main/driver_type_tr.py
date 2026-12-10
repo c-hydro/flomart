@@ -82,7 +82,7 @@ class DriverType:
             # method information
             self.section_scenario_tr_corr_factor = section_data['section_par_correction_factor']
             self.section_scenario_tr_par_a = section_data['section_par_a']
-            self.section_scenario_tr_par_b = section_data['section_par_a']
+            self.section_scenario_tr_par_b = section_data['section_par_b']
             self.section_scenario_tr_par_tr = section_data['section_par_tr']
             self.section_scenario_tr_par_qr = section_data['section_par_qr']
         elif self.method_scenario_tr == 'method_q_t':

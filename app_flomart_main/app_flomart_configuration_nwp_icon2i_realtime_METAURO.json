@@ -4,7 +4,7 @@
       "title": "FLOMART",
       "web-site": "",
       "source": "Python application developed by CIMA Research Foundation",
-      "history": "2.3.0",
+      "history": "2.3.1",
       "project-info": "flomart",
       "algorithm": ""
     },
@@ -24,6 +24,7 @@
       "memory_saver": true,
       "domain_name": ["Metauro"],
       "tr_method": "method_regional",
+      "tr_params_mode": "csv",
       "tr_min": 0,
       "tr_max": 20,
       "tr_freq": 1,
@@ -112,7 +113,7 @@
     "dynamic": {
       "source": {
         "discharge_data_simulated": {
-          "folder_name": "/home/fabio/Desktop/PyCharm_Workspace/hmc-ws/opchain_marche/archive/nwp_icon2i/{source_sub_path_time_discharge_sim}/collections/",
+          "folder_name": "../hmc-ws/opchain_marche/archive/nwp_icon2i/{source_sub_path_time_discharge_sim}/collections/",
           "file_name": "hydrograph_{section_name_part2}_{section_name_part1}_{source_datetime_discharge_sim}.json",
           "type": "json",
           "variables": {
@@ -130,7 +131,7 @@
           "__comment__": "Set the archive path and filename template to match your ICON2I-driven hydrological products."
         },
         "discharge_data_observed": {
-          "folder_name": "/home/fabio/Desktop/PyCharm_Workspace/hmc-ws/opchain_marche/archive/nwp_icon2i/{source_sub_path_time_discharge_obs}/collections/",
+          "folder_name": "../hmc-ws/opchain_marche/archive/nwp_icon2i/{source_sub_path_time_discharge_obs}/collections/",
           "file_name": "hydrograph_{section_name_part2}_{section_name_part1}_{source_datetime_discharge_obs}.json",
           "type": "json",
           "variables": {
