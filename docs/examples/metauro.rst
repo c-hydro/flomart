@@ -22,27 +22,27 @@ and run the abacus. Read the Q0 correction count in the log.
 Build and inspect the static geography
 --------------------------------------
 
-Use the Metauro command in :doc:`../assignment-areas`. The merged Q500
+Use the Metauro command in :doc:`/areas/index`. The merged Q500
 layer defines the reference grid and HAND extends FoceMetauro. Registry
 sections, two manual sections, and the automatic Calcinelli Laghi point
 provide nine control sections.
 
-.. figure:: ../images/metauro-crop.png
+.. figure:: /images/metauro-crop.png
    :alt: Continuum crop around the Metauro sections
 
    Confirm the Continuum crop before delineating areas.
 
-.. figure:: ../images/metauro-delineation.png
+.. figure:: /images/metauro-delineation.png
    :alt: Metauro contributing areas on the source grid
 
    Review the upstream catchments before the outlet adjustment.
 
-.. figure:: ../images/metauro-outlet-overrides.png
+.. figure:: /images/metauro-outlet-overrides.png
    :alt: Metauro grid before and after the outlet adjustment
 
    Inspect the outlet adjustment near FoceMetauro.
 
-.. figure:: ../images/metauro-hydraulic-grid.png
+.. figure:: /images/metauro-hydraulic-grid.png
    :alt: Metauro labels projected onto the Q500 hydraulic extent
 
    Check coverage on the hydraulic grid.
@@ -50,14 +50,14 @@ provide nine control sections.
 Export geographic info and extract quantiles
 --------------------------------------------
 
-Use :doc:`../geo-info-netcdf` to export the fine assignment raster and
+Use :doc:`/geo/tools/convert_info` to export the fine assignment raster and
 section metadata to ``info_Metauro.nc``. Use the section CSV and the
 Marche regional discharge rasters to extract the Q2 through Q200
 quantiles used to calibrate MAIN.
 
 .. code-block:: bash
 
-   app_flomart_geo/info/app_flomart_info_exec.sh
+   app_flomart_geo/tools/convert_info_mat2nc/app_flomart_info_exec.sh
    app_flomart_geo/quantiles/app_flomart_quantiles_exec.sh
 
 The quantile run yields nine rows in ``quantiles_Metauro.csv``. The
@@ -72,7 +72,7 @@ nine curves keyed by their hydraulic JSON descriptions, including
 Configure and run a forecast cycle
 ----------------------------------
 
-Generate ``info_Metauro.json`` with :doc:`../section-info` alongside the
+Generate ``info_Metauro.json`` with :doc:`/geo/tools/manage_sections` alongside the
 Assignment Areas MAT. Both MAIN examples use simulated discharge,
 ``max_period`` analysis, weighted depth maps, and the bundled regional
 quantile CSV. Supply Q0 through Q20 in the configured abacus directory.
@@ -99,6 +99,6 @@ For ICON2I, use
 same directory and pass a cycle available in that archive.
 
 Check the output GeoTIFF, summary JSON, and time-series JSON as
-described in :doc:`../flood-scenarios`. Compare the assigned return
+described in :doc:`/application/index`. Compare the assigned return
 periods to the available hydrograph peaks and use the section summary
 to identify any assignment areas with missing discharge.

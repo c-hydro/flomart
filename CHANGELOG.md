@@ -1,5 +1,16 @@
 # Changelog
 
+## Documentation 0.4.1
+
+- Grouped the Read the Docs manual under Geo, Areas, and Application.
+  Added expandable Waterways, Hazard, Quantiles, and Tools pages with
+  arguments, settings, algorithms, and outputs.
+- Gave the relocated MAT-to-NetCDF converter and section manager
+  distinct Python entry points under `app_flomart_geo/tools/` and
+  updated their example paths.
+- Centred the logo and added illustrated Entella and Roja case studies.
+  Their archived figures are stored under `docs/images/`.
+
 ## Version 2.3.2
 
 - Added the Geo quantiles app. It validates the regional rasters against

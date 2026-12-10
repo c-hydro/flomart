@@ -1,5 +1,20 @@
-Assignment Areas
-================
+Areas
+=====
+
+Arguments and settings
+----------------------
+
+* ``--config PATH`` is required. Set ``geo`` to the Continuum grids,
+  ``source.hazard.hazard_time_reference`` to the reference raster, and
+  ``source.sections`` to the registry, manual points, or selected
+  drainage-area candidates. Choose the grid method and drainage-area
+  units in ``parameters``.
+* ``--output-dir PATH`` overrides the configured destination.
+  ``--overwrite`` replaces existing products and ``--check-plots``
+  saves review figures.
+
+Algorithm
+---------
 
 The Assignment Areas app delineates upstream catchments from the
 Continuum flow-direction grid, resolves overlaps in favour of the
@@ -53,8 +68,8 @@ CSV and GeoJSON and reports wet-cell coverage as JSON. With
 The filenames are listed under ``destination.assignment_areas.tags``.
 Enable ``destination.registry_points.enabled`` to export the updated
 registry CSV.
-Use :doc:`section-info` to generate the hydraulic JSON from the selected
-sections, then see :doc:`flood-scenarios` for the execution inputs.
+Use :doc:`/geo/tools/manage_sections` to generate the hydraulic JSON from the selected
+sections, then see :doc:`/application/index` for the execution inputs.
 
 Inspect the selected sections
 -----------------------------
@@ -67,12 +82,12 @@ CSV use zero-based analysis indices. Set ``names_by_id`` in the
 automatic-selection settings to assign a name and description to a
 specific selected cell.
 
-.. figure:: images/metauro-sections.png
+.. figure:: /images/metauro-sections.png
    :alt: Metauro control sections over the reference hydraulic grid
 
    Metauro section locations and hydraulic coverage.
 
-.. figure:: images/metauro-outlet-hand.png
+.. figure:: /images/metauro-outlet-hand.png
    :alt: Terrain and added wet cells at the Metauro mouth
 
    HAND-based outlet extension at FoceMetauro.
@@ -81,9 +96,9 @@ Read the crop, delineation, outlet, and hydraulic-grid checkpoints in
 sequence. Check that the selected section IDs map to the expected
 areas, that the outlet has an assigned label, and that wet cells in the
 reference raster have adequate coverage. Examples for other basins are
-in :doc:`examples`.
+in :doc:`/examples`.
 
-For the Metauro INFO and MAIN examples, use
+For the Metauro Manage Sections and MAIN examples, use
 ``--output-dir ../flomart-ws/data_static/opchain_marche/assignment_areas_data/Metauro``
 when running Assignment Areas. The command-line output directory keeps
 the selected CSV, GeoJSON, registry export, MAT, and diagnostics with

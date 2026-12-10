@@ -1,19 +1,19 @@
-# FloMart INFO
+# Manage Sections
 
 Choose the settings for the result you need. Run the following commands
 from the repository root.
 
 ## Hydraulic JSON for MAIN
 
-Run [Assignment Areas](../app_flomart_assignment_areas/README.md) to
+Run [Assignment Areas](../../../app_flomart_assignment_areas/README.md) to
 prepare the selected sections and matching MAT. Use the Geo environment
 to follow the Continuum pointers and write upstream and downstream
 links in the hydraulic JSON.
 
 ```bash
 env -u PROJ_LIB -u PROJ_DATA ../.conda/flomart-geo/bin/python \
-  app_flomart_info/app_flomart_info_main.py \
-  -settings_file app_flomart_info/app_flomart_info_assignment_metauro_example.json
+  app_flomart_geo/tools/manage_sections/app_flomart_manage_sections_main.py \
+  -settings_file app_flomart_geo/tools/manage_sections/app_flomart_info_assignment_metauro_example.json
 ```
 
 The Metauro settings write ``info_Metauro.json`` beside
@@ -30,12 +30,12 @@ CSV from the terrain and section registry. The selected basin is set
 by ``parameters.section_domain``.
 
 ```bash
-conda create -p .conda/flomart-info -c conda-forge \
+conda create -p .conda/flomart-tools -c conda-forge \
   python=3.11 pandas gdal geopandas pysheds rasterio xarray matplotlib-base
-env -u PROJ_LIB -u PROJ_DATA .conda/flomart-info/bin/python \
-  app_flomart_info/app_flomart_info_main.py \
-  -settings_file app_flomart_info/app_flomart_info_metauro_example.json
+env -u PROJ_LIB -u PROJ_DATA .conda/flomart-tools/bin/python \
+  app_flomart_geo/tools/manage_sections/app_flomart_manage_sections_main.py \
+  -settings_file app_flomart_geo/tools/manage_sections/app_flomart_info_metauro_example.json
 ```
 
-See the [INFO manual](../docs/section-info.rst) for QGIS checks and
+See the [Manage Sections manual](../../../docs/geo/tools/manage_sections.rst) for QGIS checks and
 the input requirements for both procedures.

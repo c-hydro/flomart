@@ -1,10 +1,12 @@
 # FloMart
 
-<img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
+<p align="center">
+  <img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
+</p>
 
 [![FloMart version 2.3.2](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
-[![Documentation version 0.4.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
+[![Documentation version 0.4.1](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
 [![Cite FloMart](.github/badges/citation.svg)](CITATION.cff)
 [![EUPL 1.2 license](.github/badges/license.svg)](LICENSE.md)
@@ -21,12 +23,13 @@ paths for your installation.
 
 | Procedure | What it produces | Guide |
 | --- | --- | --- |
-| Geo | OpenStreetMap waterways, gap geometry, merged depth tiles, and the abacus | [Geo launchers](app_flomart_geo/README.md), [manual](docs/geo-workflow.rst) |
-| Assignment Areas | Hydraulic assignment grid, ``info_<domain>.mat``, and selected-section metadata | [Assignment Areas](app_flomart_assignment_areas/README.md), [manual](docs/assignment-areas.rst) |
-| Geo quantiles | Regional discharge CSV sampled at the selected control sections | [Extraction guide](docs/geo-quantiles.rst) |
-| Geo NetCDF | Georeferenced assignment-area raster and section metadata in NetCDF4 | [Conversion guide](docs/geo-info-netcdf.rst) |
-| INFO | Hydraulic section JSON for MAIN, or section masks and channel diagnostics | [INFO](app_flomart_info/README.md), [manual](docs/section-info.rst) |
-| MAIN | Flood scenario GeoTIFF, section summary, and time series | [MAIN](app_flomart_main/README.md), [manual](docs/flood-scenarios.rst) |
+| Geo / Waterways | OpenStreetMap waterway lines | [Waterways guide](docs/geo/waterways.rst) |
+| Geo / Hazard | Gap geometry, merged depth tiles, and the abacus | [Hazard guides](docs/geo/hazard/index.rst) |
+| Geo / Quantiles | Regional discharge CSV sampled at the selected control sections | [Quantiles guide](docs/geo/quantiles.rst) |
+| Geo / Tools / Convert Info | Georeferenced assignment-area raster and section metadata in NetCDF4 | [Conversion guide](docs/geo/tools/convert_info.rst) |
+| Geo / Tools / Manage Sections | Hydraulic section JSON for MAIN, or section masks and channel diagnostics | [Section guide](docs/geo/tools/manage_sections.rst) |
+| Assignment Areas | Hydraulic assignment grid, ``info_<domain>.mat``, and selected-section metadata | [Assignment Areas](app_flomart_assignment_areas/README.md), [manual](docs/areas/index.rst) |
+| Application | Flood scenario GeoTIFF, section summary, and time series | [MAIN](app_flomart_main/README.md), [application guide](docs/application/index.rst) |
 
 Set up the environment for the stage you plan to run.
 
@@ -45,6 +48,8 @@ and the handoff between procedures.
 - [Misa](docs/examples/misa.rst) follows manual section selection, outlet rectangles, and an archived ECMWF0100 run.
 - [Foglia](docs/examples/foglia.rst) follows the reference hazard layers, section diagnostics, and the November 2013 hydrographs and scenario.
 - [Metauro](docs/examples/metauro.rst) follows the hazard abacus, HAND and assignment areas, NetCDF export, regional discharge quantiles, and forecast execution.
+- [Entella](docs/examples/entella.rst) describes the Liguria static data, mixed and observed discharge options, and archived depth maps.
+- [Roja](docs/examples/roja.rst) describes section-specific curves, ARPAL and simulation inputs, and the October 2020 scenario.
 
 ## Build the manual
 

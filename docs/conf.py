@@ -2,11 +2,12 @@
 
 project = "FloMart"
 author = "CIMA Hydrology and Hydraulics"
-version = "0.4.0"
+version = "0.4.1"
 release = version
 language = "en"
 root_doc = "index"
 nitpicky = True
 exclude_patterns = ["_build"]
-html_theme = "alabaster"
+html_theme = "sphinx_rtd_theme"
+html_theme_options = {"collapse_navigation": False, "navigation_depth": 4}
 html_title = f"{project} {release}"

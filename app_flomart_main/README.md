@@ -30,12 +30,12 @@ Relative override paths resolve from the run's working directory.
 Each `q:<period>` column holds a discharge quantile in cubic metres per
 second. A blank cell indicates an unavailable quantile for that section.
 Sections absent from the table use the regional formula coefficients.
-See the [calibration guide](../docs/flood-scenarios.rst#calibrate-discharge-to-return-period)
-to prepare this CSV from a [Geo quantile extraction](../docs/geo-quantiles.rst).
+See the [calibration guide](../docs/application/index.rst#calibrate-discharge-to-return-period)
+to prepare this CSV from a [Geo quantile extraction](../docs/geo/quantiles.rst).
 
 ## Prepare the inputs
 
-1. Generate `info_Metauro.json` with [INFO](../app_flomart_info/README.md).
+1. Generate `info_Metauro.json` with [Manage Sections](../app_flomart_geo/tools/manage_sections/README.md).
    Both examples read it alongside the matching Assignment Areas
    `info_Metauro.mat`.
 2. Validate the configured regional discharge-to-return-period relationship
@@ -68,4 +68,4 @@ For ICON2I, select the ICON2I JSON and use the time of an available cycle.
 Set `algorithm.flags.cleaning_static_data` to `true` for the first run
 after changing the static inputs or curves to rebuild the cached geography.
 
-See the [MAIN manual](../docs/flood-scenarios.rst) and the [four worked examples](../docs/examples.rst).
+See the [MAIN manual](../docs/application/index.rst) and the [worked examples](../docs/examples.rst).

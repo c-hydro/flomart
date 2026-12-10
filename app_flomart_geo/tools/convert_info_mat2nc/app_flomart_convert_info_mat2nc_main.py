@@ -11,7 +11,7 @@ import sys
 from time import perf_counter
 
 if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from app_flomart_geo.utils.info_netcdf import convert_mat_to_netcdf
 from app_flomart_geo.utils.project import domain_fields, output_path, relative_path
@@ -63,7 +63,7 @@ def main():
     except (OSError, KeyError, TypeError, ValueError, NotImplementedError, RasterioError) as error:
         parser.exit(1, f"Info conversion failed: {error}\n")
     finally:
-        LOG.info("Elapsed time for info conversion ... %.2f seconds", perf_counter() - time_start)
+        LOG.info("Elapsed time for tools conversion ... %.2f seconds", perf_counter() - time_start)
     LOG.info(" ... END")
 # ----------------------------------------------------------------------------------------------------------------------
 

@@ -1,6 +1,6 @@
 # FloMart geo workflow
 
-See the [illustrated manual](../docs/geo-workflow.rst) for the full procedure and worked examples.
+See the [illustrated manual](../docs/geo/index.rst) for the full procedure and worked examples.
 
 Use **waterways → gaps → tiles** to build a basin-wide water-depth raster from the original GeoTIFFs.
 
@@ -10,7 +10,8 @@ Use **waterways → gaps → tiles** to build a basin-wide water-depth raster fr
 | [hazard_gaps](hazard_gaps/README.md) | Prepare gap masks and geometry for each nominal return period | Labeled mask, river raster, reference points, and manifest |
 | [hazard_tiles](hazard_tiles/README.md) | Merge the original tiles and fill missing depths inside the gap mask | Water-depth mosaic, fill patch, and filled-area mask |
 | [hazard_abacus](hazard_abacus/README.md) | Interpolate depth maps between nominal return periods | GeoTIFF per requested return period |
-| [info](info/README.md) | Convert geographic info MAT files | NetCDF4 with assignment maps and section metadata |
+| [Convert Info](tools/convert_info_mat2nc/README.md) | Convert geographic info MAT files | NetCDF4 with assignment maps and section metadata |
+| [Manage Sections](tools/manage_sections/README.md) | Trace section links and analyse catchments | Hydraulic JSON or section diagnostics |
 | [quantiles](quantiles/README.md) | Sample regional discharge quantile maps at the chosen section cells | CSV with one row per section |
 | [utils](utils/) | Shared Python code and launcher helpers called by the applications | Grid, configuration, OpenStreetMap, and gap-processing utilities |
 
@@ -115,5 +116,5 @@ The [abacus README](hazard_abacus/README.md) also explains the Q0 baseline and t
 
 After running Assignment Areas, use the [quantiles launcher](quantiles/README.md)
 to sample discharge grids at the selected sections. Use the
-[geographic info converter](info/README.md) to inspect the assignment
+[geographic info converter](tools/convert_info_mat2nc/README.md) to inspect the assignment
 geography and section metadata in NetCDF4.

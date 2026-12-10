@@ -1,6 +1,6 @@
 # FloMart Assignment Areas
 
-See the [illustrated manual](../docs/assignment-areas.rst) for the full procedure and worked examples.
+See the [illustrated manual](../docs/areas/index.rst) for the full procedure and worked examples.
 
 Build the static geography and return-period-zero raster used by `app_flomart_main`. This app reads a Continuum pointer grid, a drainage-area grid, latitude and longitude grids, control sections, and a reference hydraulic GeoTIFF. It delineates the areas upstream of each section, gives smaller basins priority where they overlap, expands the outer edges, and maps the labels onto the hydraulic grid.
 

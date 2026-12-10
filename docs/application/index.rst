@@ -1,17 +1,18 @@
-MAIN flood scenario execution
-=============================
+Application
+===========
 
-Use the aligned depth maps from :doc:`geo-abacus`, the static MAT from
-:doc:`assignment-areas`, and the matching JSON from :doc:`section-info`.
-MAIN reads the discharge for each control section, estimates its return
-period, and assembles a water-depth map using the section's assignment
-area. In weighted mode it combines depth values from the bounding
-abacus layers.
+Use the aligned depth maps from :doc:`/geo/hazard/abacus`, the static MAT from
+:doc:`/areas/index`, and the matching JSON from :doc:`/geo/tools/manage_sections`.
 Legacy MATLAB preprocessing is archived under
 ``old/app_flomart_preprocessing/``.
 
-Configure the run
------------------
+Arguments and settings
+----------------------
+
+Use ``-settings_file PATH`` to select the JSON and
+``-time "YYYY-MM-DD HH:MM"`` to select the run time. The ``time`` block
+controls the number and spacing of cycles. The discharge source
+settings control the input window.
 
 1. Set the domain and scenario options under ``algorithm``. Select
    observed, simulated, or mixed discharge, peak-based ``max_period``
@@ -35,6 +36,16 @@ Configure the run
    ``algorithm.flags.cleaning_static_data`` to ``true`` for the first
    run after changing the static inputs, sections, or curves.
 
+Algorithm
+---------
+
+MAIN reads the discharge series of each section. In ``max_period`` mode
+it uses the peak in the analysis window. In ``all_period`` mode it
+processes the series by time step. It converts discharge to a return
+period, reads the corresponding depths from the abacus, and assigns
+the depths to the section's area. ``rounded`` uses a single period and
+``weighted`` combines the bounding layers.
+
 .. _main-discharge-calibration:
 
 Calibrate discharge to return period
@@ -49,7 +60,7 @@ resolve from the working directory. Sections missing from the selected
 regional source use the regional formula, which requires a positive
 Qindex and a valid regional calibration for the basin.
 
-To turn a :doc:`Geo extraction <geo-quantiles>` into a regional CSV,
+To turn a :doc:`Geo extraction </geo/quantiles>` into a regional CSV,
 match each extraction name to the ``description`` of the same section
 in the hydraulic JSON. Use those descriptions in the ``section_tag``
 column and rename each return-period column to ``q:<period>``. For
@@ -85,7 +96,7 @@ Run one cycle
 
 Replace the settings path and cycle time for your case. Historical
 hydrograph examples use UTC. Check that the selected timestamps resolve
-to the intended input files. See :doc:`examples` for domain commands.
+to the intended input files. See :doc:`/examples` for domain commands.
 The ``time`` block controls the run cycles. The discharge source's
 ``time_period``, ``time_frequency``, and ``time_rounding`` control the
 hydrograph selection and can differ between forecast and observations.

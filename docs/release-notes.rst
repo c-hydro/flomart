@@ -1,6 +1,16 @@
 Release notes
 =============
 
+0.4.1
+-----
+
+* Changed the navigation to an expandable tree for Geo, Areas, and
+  Application. The Geo tree groups Waterways, Hazard, Quantiles, and
+  Tools, with settings and algorithm sections for each procedure.
+* Updated commands for the separate Convert Info and Manage Sections
+  Python entry points and centred the logo on the home page.
+* Added Entella and Roja walkthroughs with figures from the project archive.
+
 0.4.0
 -----
 

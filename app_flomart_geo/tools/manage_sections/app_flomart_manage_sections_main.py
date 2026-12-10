@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """
-FLOMART - APP INFO MAIN
+FLOMART - Manage Sections
 
 __date__ = '20241126'
 __version__ = '1.0.0'
@@ -9,7 +9,7 @@ __author__ =
 __library__ = 'flomart'
 
 General command line:
-python3 app_flomart_info_main.py -settings_file configuration.json
+python3 app_flomart_manage_sections_main.py -settings_file configuration.json
 
 Version(s):
 20241126 (1.0.0) --> Beta version

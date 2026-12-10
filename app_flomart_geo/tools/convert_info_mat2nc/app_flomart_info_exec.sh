@@ -3,7 +3,7 @@ set -euo pipefail
 
 #-----------------------------------------------------------------------------------------
 # Script information
-script_name='APP - RUNNER FLOMART - INFO'
+script_name='APP - RUNNER FLOMART - CONVERT INFO MAT TO NETCDF'
 script_version='1.0.0'
 script_date='2026/12/09'
 
@@ -15,11 +15,12 @@ script_date='2026/12/09'
 # Get script, configuration, and environment paths
 app_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 settings_dir="$app_dir"
-workspace_dir="$(cd -- "$app_dir/../../.." && pwd -P)"
+project_dir="$(cd -- "$app_dir/../../.." && pwd -P)"
+workspace_dir="$(dirname -- "$project_dir")"
 env_dir="${FLOMART_GEO_PREFIX:-$workspace_dir/.conda/flomart-geo}"
 
 # define script_file and settings_file
-script_file="$app_dir/app_flomart_info_main.py"
+script_file="$app_dir/app_flomart_convert_info_mat2nc_main.py"
 settings_file="$settings_dir/app_flomart_info_metauro.json"
 
 # set python interpreter
@@ -38,14 +39,14 @@ printf ' ==> START ...\n' >&2
 printf ' ==> CHECK CONDA ENVIRONMENT ... %s\n' "$env_dir" >&2
 if [[ ! -f "$env_dir/conda-meta/history" || ! -x "$python" ]]; then
     printf ' ==> STOP. The flomart-geo environment is missing or incomplete.\n' >&2
-    printf ' ==> Run %q before starting info.\n' "$workspace_dir/setup_conda_flomart_geo.sh" >&2
+    printf ' ==> Run %q before starting the converter.\n' "$project_dir/setup_conda_flomart_geo.sh" >&2
     exit 1
 fi
 printf ' ==> CHECK CONDA ENVIRONMENT ... DONE\n' >&2
 #-----------------------------------------------------------------------------------------
 
 #-----------------------------------------------------------------------------------------
-# Run the info algorithm
+# Run the tools algorithm
 command_line=(env -u PROJ_LIB -u PROJ_DATA "$python" -B "$script_file" --config "$settings_file" "$@")
 printf ' ==> CONVERT INFO ...\n' >&2
 printf ' ==> COMMAND LINE:' >&2
