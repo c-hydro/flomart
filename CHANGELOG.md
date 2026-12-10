@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## Version 2.3.4
 
+### Documentation 0.5.0
+
+- Adapted the SHYBOX documentation theme for FloMart with the CIMA colour
+  palette, the CIMA sidebar logo, and the FloMart logo on the home page.
 - Removed the legacy preprocessing archive and duplicate Geo screenshots.
   The published Metauro figures are available in `docs/images/`.
 

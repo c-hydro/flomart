@@ -1,6 +1,15 @@
 Release notes
 =============
 
+0.5.0
+-----
+
+* Adopted the CIMA palette from the SHYBOX documentation theme and added
+  the institutional CIMA logo to the navigation sidebar.
+* Updated the manual home page to feature the FloMart logo within the
+  new theme. The expandable workflow and case study navigation is available
+  across the manual.
+
 0.4.1
 -----
 

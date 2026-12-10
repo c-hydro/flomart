@@ -1,0 +1,124 @@
+/* CIMA palette and Sphinx navigation adapted from SHYBOX. */
+:root {
+  --cima-navy: #002d4b;
+  --cima-blue: #004070;
+  --cima-gray: #c6c6c6;
+  --cima-text: #444;
+  --cima-paper: #f4f4f4;
+  --cima-line: #dedede;
+  --cima-focus: #dd7500;
+}
+
+.wy-nav-side,
+.wy-side-nav-search,
+.wy-nav-top {
+  background: var(--cima-navy);
+}
+
+.wy-side-nav-search {
+  border-bottom: 3px solid var(--cima-gray);
+}
+
+.wy-side-nav-search > a,
+.wy-nav-top a {
+  color: #fff;
+}
+
+.wy-side-nav-search > a.icon img.logo {
+  width: auto;
+  height: 108px;
+  max-width: 100%;
+  margin: 8px auto 2px;
+  padding: 0;
+  /* Match the gray CIMA mark on the SHYBOX navigation without editing the asset. */
+  filter: brightness(0) invert(77.65%);
+}
+
+.wy-side-nav-search input[type="text"] {
+  border-color: var(--cima-line);
+}
+
+.wy-menu-vertical p.caption,
+.wy-menu-vertical li button.toctree-expand {
+  color: var(--cima-gray);
+}
+
+.wy-menu-vertical a {
+  color: #e4e4e4;
+}
+
+.wy-menu-vertical a:hover {
+  background: var(--cima-blue);
+  color: #fff;
+}
+
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current a button.toctree-expand {
+  color: var(--cima-navy);
+}
+
+.wy-menu-vertical li.current > a {
+  background: var(--cima-paper);
+}
+
+.wy-menu-vertical li.current a:hover {
+  background: var(--cima-line);
+  color: var(--cima-navy);
+}
+
+body,
+.wy-nav-content-wrap {
+  background: var(--cima-paper);
+}
+
+.wy-nav-content {
+  max-width: 1060px;
+  background: #fff;
+  color: var(--cima-text);
+}
+
+.rst-content h1,
+.rst-content h2,
+.rst-content h3,
+.rst-content .toctree-wrapper > p.caption {
+  color: var(--cima-navy);
+}
+
+.rst-content a {
+  color: var(--cima-blue);
+}
+
+.rst-content a:hover {
+  color: var(--cima-navy);
+  text-decoration: underline;
+}
+
+.rst-content .flomart-brand {
+  margin: 0 0 24px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--cima-line);
+  border-radius: 6px;
+  background: var(--cima-paper);
+}
+
+.rst-content .flomart-brand img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.rst-content .note {
+  background: #edf2f5;
+}
+
+.rst-content .note .admonition-title {
+  background: var(--cima-blue);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cima-focus);
+  outline-offset: 2px;
+}
