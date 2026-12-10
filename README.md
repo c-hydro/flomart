@@ -5,7 +5,7 @@
 [![FloMart version 2.3.3](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
 [![Documentation version 0.4.1](.github/badges/docs-version.svg)](docs/release-notes.rst)
-[![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
+[![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/index.html)
 [![Cite FloMart](.github/badges/citation.svg)](CITATION.cff)
 [![EUPL 1.2 license](.github/badges/license.svg)](LICENSE.md)
 
@@ -55,7 +55,7 @@ resulting flood scenarios.
 
 ## Build the manual
 
-Read the [manual on Read the Docs](https://flomart.readthedocs.io/en/latest/)
+Read the [manual on Read the Docs](https://flomart.readthedocs.io/en/latest/index.html)
 or build it locally with the pinned Sphinx version.
 
 ```bash
