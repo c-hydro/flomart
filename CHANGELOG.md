@@ -1,6 +1,8 @@
 # Changelog
 
-## Documentation 0.4.1
+## Version 2.3.3
+
+### Documentation 0.4.1
 
 - Grouped the Read the Docs manual under Geo, Areas, and Application.
   Added expandable Waterways, Hazard, Quantiles, and Tools pages with

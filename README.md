@@ -2,7 +2,7 @@
   <img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
 </h1>
 
-[![FloMart version 2.3.2](.github/badges/flomart-version.svg)](CHANGELOG.md)
+[![FloMart version 2.3.3](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
 [![Documentation version 0.4.1](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/)
