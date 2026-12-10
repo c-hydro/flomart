@@ -14,6 +14,8 @@
   November 2014 Entella scenario and the October 2020 Storm Alex
   forecast and inundation comparison from the ARPAL–CIMA report.
   The figures are stored under `docs/images/`.
+- Documented a generic operational launcher for UTC cycle selection,
+  FloMart execution, and transfer of the resulting flood scenarios.
 
 ## Version 2.3.1 maintenance branch
 

@@ -40,6 +40,10 @@ Set up the environment for the stage you plan to run.
 See [Getting started](docs/getting-started.rst) for install locations
 and the handoff between procedures.
 
+The [operational launcher example](docs/application/operational.rst)
+shows how to select a UTC forecast cycle, run FloMart, and transfer the
+resulting flood scenarios.
+
 ## Worked examples
 
 - [Chienti](docs/examples/chienti.rst) shows the archived three-subdomain abacus, control sections, and November 2013 scenarios.

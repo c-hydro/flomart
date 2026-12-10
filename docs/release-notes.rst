@@ -12,6 +12,8 @@ Release notes
 * Added illustrated Entella and Roja walkthroughs with the November 2014
   Entella scenario and the October 2020 Storm Alex forecast and
   inundation comparison from the ARPAL–CIMA report.
+* Added a generic operational launcher for selecting the latest UTC
+  discharge cycle, running FloMart, and transferring the results.
 
 0.4.0
 -----
