@@ -1,8 +1,6 @@
-# FloMart
-
-<p align="center">
+<h1 align="center">
   <img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
-</p>
+</h1>
 
 [![FloMart version 2.3.1](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
@@ -48,8 +46,8 @@ and the handoff between procedures.
 - [Misa](docs/examples/misa.rst) follows manual section selection, outlet rectangles, and an archived ECMWF0100 run.
 - [Foglia](docs/examples/foglia.rst) follows the reference hazard layers, section diagnostics, and the November 2013 hydrographs and scenario.
 - [Metauro](docs/examples/metauro.rst) follows the hazard abacus, HAND and assignment areas, NetCDF export, regional discharge quantiles, and forecast execution.
-- [Entella](docs/examples/entella.rst) describes the Liguria static data, mixed and observed discharge options, and archived depth maps.
-- [Roja](docs/examples/roja.rst) describes section-specific curves, ARPAL and simulation inputs, and the October 2020 scenario.
+- [Entella](docs/examples/entella.rst) covers mixed and observed discharge inputs and the November 2014 flood scenario from Carasco to Chiavari and Lavagna.
+- [Roja](docs/examples/roja.rst) covers section-specific discharge curves and the October 2020 Storm Alex forecasts at Ventimiglia, including the comparison with estimated flood extents.
 
 ## Build the manual
 

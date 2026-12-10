@@ -8,8 +8,12 @@
 - Gave the relocated MAT-to-NetCDF converter and section manager
   distinct Python entry points under `app_flomart_geo/tools/` and
   updated their example paths.
-- Centred the logo and added illustrated Entella and Roja case studies.
-  Their archived figures are stored under `docs/images/`.
+- Used the centred FloMart logo as the README heading and centred it on
+  the manual home page.
+- Added illustrated Entella and Roja case studies. They cover the
+  November 2014 Entella scenario and the October 2020 Storm Alex
+  forecast and inundation comparison from the ARPAL–CIMA report.
+  The figures are stored under `docs/images/`.
 
 ## Version 2.3.1 maintenance branch
 
