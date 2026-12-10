@@ -102,3 +102,6 @@ Check the output GeoTIFF, summary JSON, and time-series JSON as
 described in :doc:`/application/index`. Compare the assigned return
 periods to the available hydrograph peaks and use the section summary
 to identify any assignment areas with missing discharge.
+
+See the :doc:`/application/operational` for a deployment template that
+selects the latest UTC cycle and hands its outputs to a transfer tool.

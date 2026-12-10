@@ -101,6 +101,14 @@ The ``time`` block controls the run cycles. The discharge source's
 ``time_period``, ``time_frequency``, and ``time_rounding`` control the
 hydrograph selection and can differ between forecast and observations.
 
+Operational example
+-------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   operational
+
 Inspect the result
 ------------------
 

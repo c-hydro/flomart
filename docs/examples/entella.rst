@@ -1,9 +1,9 @@
 Entella
 *******
 
-The Entella example shows flood-depth results in the lower valley
-around Chiavari and Lavagna, Liguria. The archived figures show the
-same FloMart application over aerial imagery and a street map.
+This case follows the Entella from Carasco and Panesi to the river
+mouth between Chiavari and Lavagna. It describes the static inputs,
+discharge configurations, and an archived November 2014 flood map.
 
 Prepare the static inputs
 =========================
@@ -48,6 +48,21 @@ valley floor.
 Archived results
 ================
 
+The scenario output is labelled 12 November 2014 at 10:00. When reviewing
+the section summary, check the selected discharge and its timestamp for
+each section before comparing modelled depths along the lower valley.
+
+.. figure:: /images/entella-2014-scenario.png
+   :alt: Modelled Entella water depths from Carasco to Chiavari and Lavagna
+   :align: center
+
+   Archived Entella scenario labelled 12 November 2014 at 10:00.
+   Basemap © `OpenStreetMap contributors
+   <https://www.openstreetmap.org/copyright>`__.
+
+The original FloMart manual also illustrates the lower valley over
+aerial imagery and a street map.
+
 .. figure:: /images/entella-scenario-google-earth.png
    :alt: Entella FloMart inundation overlay on Google Earth imagery
    :align: center
@@ -61,4 +76,4 @@ Archived results
 
    Entella results over OpenStreetMap. CIMA FloMart user manual (2022),
    figure 1.5b. Basemap © `OpenStreetMap contributors
-   <https://www.openstreetmap.org/copyright>`_.
+   <https://www.openstreetmap.org/copyright>`__.

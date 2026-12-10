@@ -11,19 +11,28 @@ hydrological forecasts with precomputed water-depth maps to produce
 flood scenarios. It is part of the CIMA Hydrology and Hydraulics
 Flood-PROOFS modelling system.
 
-Start with :doc:`/getting-started`, then follow the procedures in order
-for a new domain. :doc:`/examples` shows how the Marche and Liguria
-cases configure their inputs and display the results.
+Start with :doc:`/getting-started` to install FloMart and identify the
+inputs for each stage.
 
 .. toctree::
-   :maxdepth: 3
-   :caption: User manual
+   :maxdepth: 1
+   :caption: Start here
 
    getting-started
    model-concepts
+
+.. toctree::
+   :maxdepth: 3
+   :caption: Workflow
+
    geo/index
    areas/index
    application/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Case studies and releases
+
    examples
    release-notes
 

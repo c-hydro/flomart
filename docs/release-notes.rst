@@ -9,7 +9,11 @@ Release notes
   Tools, with settings and algorithm sections for each procedure.
 * Updated commands for the separate Convert Info and Manage Sections
   Python entry points and centred the logo on the home page.
-* Added Entella and Roja walkthroughs with figures from the project archive.
+* Added illustrated Entella and Roja walkthroughs with the November 2014
+  Entella scenario and the October 2020 Storm Alex forecast and
+  inundation comparison from the ARPAL–CIMA report.
+* Added a generic operational launcher for selecting the latest UTC
+  discharge cycle, running FloMart, and transferring the results.
 
 0.4.0
 -----
