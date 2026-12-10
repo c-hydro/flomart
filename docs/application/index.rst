@@ -3,8 +3,6 @@ Application
 
 Use the aligned depth maps from :doc:`/geo/hazard/abacus`, the static MAT from
 :doc:`/areas/index`, and the matching JSON from :doc:`/geo/tools/manage_sections`.
-Legacy MATLAB preprocessing is archived under
-``old/app_flomart_preprocessing/``.
 
 Arguments and settings
 ----------------------

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Removed the legacy preprocessing archive and duplicate Geo screenshots.
+  The published Metauro figures are available in `docs/images/`.
+
 ## Version 2.3.3
 
 ### Documentation 0.4.1
