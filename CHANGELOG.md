@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 2.3.5
+
+### Documentation 0.5.1
+
+- Illustrated the Valle–Centro and Centro–Monte hydraulic tile joins in
+  the Metauro case study with fill-zone and depth-mosaic views.
+- Linked the Geo Gaps and Tiles guides to those comparisons.
+
 ## Version 2.3.4
 
 ### Documentation 0.5.0

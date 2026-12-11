@@ -1,6 +1,13 @@
 Release notes
 =============
 
+0.5.1
+-----
+
+* Added paired fill-zone and depth-mosaic views for the Valle–Centro
+  and Centro–Monte joins in the Metauro case study.
+* Linked the Gaps and Tiles guides to the Metauro inspection figures.
+
 0.5.0
 -----
 

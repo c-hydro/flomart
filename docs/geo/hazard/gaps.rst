@@ -58,3 +58,4 @@ correctly placed and its selected bank pixel is still too far away.
 For Metauro Q2, a 70 m downstream right-bank search in gap ``1_2``
 moved the selected pixel nearer the river crossing. Rebuild the masks
 after changes and continue with :doc:`/geo/hazard/tiles`.
+See :ref:`metauro-tile-joins` for the resulting fill zones at both joins.

@@ -40,3 +40,4 @@ using the same grid and method, then run :doc:`/geo/hazard/abacus`.
 For the Metauro Q0 and Q2 pair, add both to the tiles configuration's
 ``source.times`` and prepare both gap manifests before running
 ``--time 0 2``. Use the resulting Q0 mosaic as the abacus baseline.
+See :ref:`metauro-tile-joins` for the fill masks and corresponding depth mosaics.

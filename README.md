@@ -2,9 +2,9 @@
   <img src="docs/logo/logo.png" alt="FloMart, a discharge hydrograph flowing into a flood map" width="460">
 </h1>
 
-[![FloMart version 2.3.4](.github/badges/flomart-version.svg)](CHANGELOG.md)
+[![FloMart version 2.3.5](.github/badges/flomart-version.svg)](CHANGELOG.md)
 [![Assignment Areas version 0.1.0](.github/badges/assignment-areas-version.svg)](https://github.com/c-hydro/flomart/tree/assignment_area/0.1.0)
-[![Documentation version 0.5.0](.github/badges/docs-version.svg)](docs/release-notes.rst)
+[![Documentation version 0.5.1](.github/badges/docs-version.svg)](docs/release-notes.rst)
 [![Read the Docs](.github/badges/read-the-docs.svg)](https://flomart.readthedocs.io/en/latest/index.html)
 [![Cite FloMart](.github/badges/citation.svg)](CITATION.cff)
 [![EUPL 1.2 license](.github/badges/license.svg)](LICENSE.md)
@@ -49,7 +49,7 @@ resulting flood scenarios.
 - [Chienti](docs/examples/chienti.rst) shows the archived three-subdomain abacus, control sections, and November 2013 scenarios.
 - [Misa](docs/examples/misa.rst) follows manual section selection, outlet rectangles, and an archived ECMWF0100 run.
 - [Foglia](docs/examples/foglia.rst) follows the reference hazard layers, section diagnostics, and the November 2013 hydrographs and scenario.
-- [Metauro](docs/examples/metauro.rst) follows the hazard abacus, HAND and assignment areas, NetCDF export, regional discharge quantiles, and forecast execution.
+- [Metauro](docs/examples/metauro.rst) follows the hydraulic tile joins, hazard abacus, HAND and assignment areas, NetCDF export, regional discharge quantiles, and forecast execution.
 - [Entella](docs/examples/entella.rst) covers mixed and observed discharge inputs and the November 2014 flood scenario from Carasco to Chiavari and Lavagna.
 - [Roja](docs/examples/roja.rst) covers section-specific discharge curves and the October 2020 Storm Alex forecasts at Ventimiglia, including the comparison with estimated flood extents.
 

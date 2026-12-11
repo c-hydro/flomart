@@ -19,6 +19,49 @@ and run the abacus. Read the Q0 correction count in the log.
 
    app_flomart_geo/hazard_abacus/app_flomart_abacus_exec.sh
 
+.. _metauro-tile-joins:
+
+Inspect the hydraulic tile joins
+--------------------------------
+
+For each join, compare the fill zone and river line with the resulting
+water-depth mosaic. Check that the patch follows the channel and stays
+within the intended join. [#metauro-basemap]_
+
+Valle–Centro
+~~~~~~~~~~~~
+
+.. container:: metauro-figure-pair
+
+   .. figure:: /images/metauro-valle-centro-gap-filling.png
+      :alt: Orange fill zone and blue river line at the Valle–Centro tile join
+
+      The orange mask marks the cells eligible for filling at the join.
+
+   .. figure:: /images/metauro-valle-centro-mosaic.png
+      :alt: Grayscale water-depth mosaic across the Valle–Centro tile join
+
+      Detail of the resulting water-depth mosaic across the same join.
+
+Centro–Monte
+~~~~~~~~~~~~
+
+.. container:: metauro-figure-pair
+
+   .. figure:: /images/metauro-centro-monte-gap-filling.png
+      :alt: Green fill zone and blue river line at the Centro–Monte tile join
+
+      The green mask follows the river crossing between the two tiles.
+
+   .. figure:: /images/metauro-centro-monte-mosaic.png
+      :alt: Grayscale water-depth mosaic across the Centro–Monte tile join
+
+      Detail of the resulting water-depth mosaic across the same join.
+
+.. [#metauro-basemap] Metauro case-study images. Basemap ©
+   `OpenStreetMap contributors <https://www.openstreetmap.org/copyright>`_.
+
+
 Build and inspect the static geography
 --------------------------------------
 
